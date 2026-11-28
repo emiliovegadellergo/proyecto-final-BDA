@@ -1,0 +1,9 @@
+# Copia a infra/backup/rclone/rclone.conf y configura un remoto. Ejemplo para Google
+# Drive (genera el token con `rclone config` en tu Mac y pega aquí la sección):
+#
+# [gdrive]
+# type = drive
+# scope = drive.file
+# token = {"access_token":"...","token_type":"Bearer","refresh_token":"...","expiry":"..."}
+#
+# Y en .env:  RCLONE_REMOTE=gdrive:medired-respaldos
