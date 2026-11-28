@@ -1,10 +1,31 @@
-# secretos: certificados, llaves y keyFile de MongoDB
-db/mongo/config/secrets/
-*.pem
-*.key
-keyfile
+# Secretos y entornos
 .env
-# respaldos locales
-backups/
-*.archive.gz
+*.env
+!.env.example
+.streamlit/secrets.toml
+*.key
+*.pem
+certs/
+
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Respaldos y datos locales
+*.dump
+*.archive
+*.gz
+respaldos/
+
+# Sistema
+.DS_Store
+.idea/
+.vscode/
+
+# MongoDB: CA, certificado del servidor y keyFile del replica set
+db/mongo/config/secrets/
+keyfile
+backups/
