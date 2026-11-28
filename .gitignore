@@ -1,0 +1,10 @@
+# secretos: certificados, llaves y keyFile de MongoDB
+db/mongo/config/secrets/
+*.pem
+*.key
+keyfile
+.env
+# respaldos locales
+backups/
+*.archive.gz
+__pycache__/

@@ -1,0 +1,4760 @@
+{
+    "medicos": [
+        {
+            "email": "carlos.mendez@medired.mx",
+            "nombre": "Carlos",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                }
+            ],
+            "username": "dr.mendez",
+            "apellidos": "Méndez Ruiz",
+            "id_medico": 1,
+            "id_usuario": 4,
+            "especialidades": [
+                1
+            ],
+            "cedula_profesional": "4521001",
+            "especialidades_nombre": [
+                "Medicina General"
+            ]
+        },
+        {
+            "email": "laura.torres@medired.mx",
+            "nombre": "Laura",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                }
+            ],
+            "username": "dr.torres",
+            "apellidos": "Torres Vega",
+            "id_medico": 2,
+            "id_usuario": 5,
+            "especialidades": [
+                1
+            ],
+            "cedula_profesional": "4521002",
+            "especialidades_nombre": [
+                "Medicina General"
+            ]
+        },
+        {
+            "email": "jorge.hernandez@medired.mx",
+            "nombre": "Jorge",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 9
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 9
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 9
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 9
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "08:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 9
+                }
+            ],
+            "username": "dr.hernandez",
+            "apellidos": "Hernández Silva",
+            "id_medico": 3,
+            "id_usuario": 6,
+            "especialidades": [
+                1
+            ],
+            "cedula_profesional": "4521003",
+            "especialidades_nombre": [
+                "Medicina General"
+            ]
+        },
+        {
+            "email": "maria.rios@medired.mx",
+            "nombre": "María Fernanda",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 2
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 2
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 2
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 2
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 2
+                }
+            ],
+            "username": "dr.rios",
+            "apellidos": "Ríos Castillo",
+            "id_medico": 4,
+            "id_usuario": 7,
+            "especialidades": [
+                3
+            ],
+            "cedula_profesional": "4521004",
+            "especialidades_nombre": [
+                "Pediatría"
+            ]
+        },
+        {
+            "email": "ricardo.salinas@medired.mx",
+            "nombre": "Ricardo",
+            "horarios": [
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 6
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 6
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 6
+                }
+            ],
+            "username": "dr.salinas",
+            "apellidos": "Salinas Ortega",
+            "id_medico": 5,
+            "id_usuario": 8,
+            "especialidades": [
+                3
+            ],
+            "cedula_profesional": "4521005",
+            "especialidades_nombre": [
+                "Pediatría"
+            ]
+        },
+        {
+            "email": "sofia.navarro@medired.mx",
+            "nombre": "Sofía",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 3
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 7
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 3
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 7
+                }
+            ],
+            "username": "dr.navarro",
+            "apellidos": "Navarro Díaz",
+            "id_medico": 6,
+            "id_usuario": 9,
+            "especialidades": [
+                4
+            ],
+            "cedula_profesional": "4521006",
+            "especialidades_nombre": [
+                "Neurología"
+            ]
+        },
+        {
+            "email": "andres.molina@medired.mx",
+            "nombre": "Andrés",
+            "horarios": [
+                {
+                    "hora_fin": "19:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 10
+                },
+                {
+                    "hora_fin": "19:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 10
+                },
+                {
+                    "hora_fin": "19:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 10
+                },
+                {
+                    "hora_fin": "19:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 10
+                }
+            ],
+            "username": "dr.molina",
+            "apellidos": "Molina Paredes",
+            "id_medico": 7,
+            "id_usuario": 10,
+            "especialidades": [
+                4
+            ],
+            "cedula_profesional": "4521007",
+            "especialidades_nombre": [
+                "Neurología"
+            ]
+        },
+        {
+            "email": "valeria.cruz@medired.mx",
+            "nombre": "Valeria",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 4
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 4
+                },
+                {
+                    "hora_fin": "13:00",
+                    "dia_semana": 6,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 11
+                }
+            ],
+            "username": "dr.cruz",
+            "apellidos": "Cruz Medina",
+            "id_medico": 8,
+            "id_usuario": 11,
+            "especialidades": [
+                5
+            ],
+            "cedula_profesional": "4521008",
+            "especialidades_nombre": [
+                "Dermatología"
+            ]
+        },
+        {
+            "email": "diego.ramirez@medired.mx",
+            "nombre": "Diego",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 8
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 8
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 8
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 8
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 8
+                }
+            ],
+            "username": "dr.ramirez",
+            "apellidos": "Ramírez Fuentes",
+            "id_medico": 9,
+            "id_usuario": 12,
+            "especialidades": [
+                6
+            ],
+            "cedula_profesional": "4521009",
+            "especialidades_nombre": [
+                "Ginecología y Obstetricia"
+            ]
+        },
+        {
+            "email": "gabriela.morales@medired.mx",
+            "nombre": "Gabriela",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 12
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 12
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 12
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 12
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 12
+                }
+            ],
+            "username": "dr.morales",
+            "apellidos": "Morales Peña",
+            "id_medico": 10,
+            "id_usuario": 13,
+            "especialidades": [
+                6
+            ],
+            "cedula_profesional": "4521010",
+            "especialidades_nombre": [
+                "Ginecología y Obstetricia"
+            ]
+        },
+        {
+            "email": "fernando.aguilar@medired.mx",
+            "nombre": "Fernando",
+            "horarios": [
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 1
+                }
+            ],
+            "username": "dr.aguilar",
+            "apellidos": "Aguilar Rojas",
+            "id_medico": 11,
+            "id_usuario": 14,
+            "especialidades": [
+                7
+            ],
+            "cedula_profesional": "4521011",
+            "especialidades_nombre": [
+                "Traumatología y Ortopedia"
+            ]
+        },
+        {
+            "email": "ana.lopez@medired.mx",
+            "nombre": "Ana",
+            "horarios": [
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 2
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 2
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 9
+                }
+            ],
+            "username": "dr.lopez",
+            "apellidos": "López Guerrero",
+            "id_medico": 12,
+            "id_usuario": 15,
+            "especialidades": [
+                2
+            ],
+            "cedula_profesional": "4521012",
+            "especialidades_nombre": [
+                "Cardiología"
+            ]
+        },
+        {
+            "email": "miguel.vargas@medired.mx",
+            "nombre": "Miguel Ángel",
+            "horarios": [
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 5
+                }
+            ],
+            "username": "dr.vargas",
+            "apellidos": "Vargas Soto",
+            "id_medico": 13,
+            "id_usuario": 16,
+            "especialidades": [
+                1,
+                2
+            ],
+            "cedula_profesional": "4521013",
+            "especialidades_nombre": [
+                "Medicina General",
+                "Cardiología"
+            ]
+        },
+        {
+            "email": "patricia.herrera@medired.mx",
+            "nombre": "Patricia",
+            "horarios": [
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 11
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 2,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 3
+                },
+                {
+                    "hora_fin": "14:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "09:00",
+                    "id_hospital": 3,
+                    "id_consultorio": 11
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 4,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 1,
+                    "id_consultorio": 3
+                }
+            ],
+            "username": "dr.herrera",
+            "apellidos": "Herrera Luna",
+            "id_medico": 14,
+            "id_usuario": 17,
+            "especialidades": [
+                8
+            ],
+            "cedula_profesional": "4521014",
+            "especialidades_nombre": [
+                "Endocrinología"
+            ]
+        },
+        {
+            "email": "roberto.castaneda@medired.mx",
+            "nombre": "Roberto",
+            "horarios": [
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 1,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 7
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 3,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 7
+                },
+                {
+                    "hora_fin": "20:00",
+                    "dia_semana": 5,
+                    "hora_inicio": "15:00",
+                    "id_hospital": 2,
+                    "id_consultorio": 7
+                }
+            ],
+            "username": "dr.castaneda",
+            "apellidos": "Castañeda Ibarra",
+            "id_medico": 15,
+            "id_usuario": 18,
+            "especialidades": [
+                7
+            ],
+            "cedula_profesional": "4521015",
+            "especialidades_nombre": [
+                "Traumatología y Ortopedia"
+            ]
+        }
+    ],
+    "usuarios": [
+        {
+            "rol": "admin",
+            "username": "admin",
+            "id_medico": null,
+            "id_usuario": 1
+        },
+        {
+            "rol": "recepcion",
+            "username": "recepcion1",
+            "id_medico": null,
+            "id_usuario": 2
+        },
+        {
+            "rol": "recepcion",
+            "username": "recepcion2",
+            "id_medico": null,
+            "id_usuario": 3
+        },
+        {
+            "rol": "medico",
+            "username": "dr.mendez",
+            "id_medico": 1,
+            "id_usuario": 4
+        },
+        {
+            "rol": "medico",
+            "username": "dr.torres",
+            "id_medico": 2,
+            "id_usuario": 5
+        },
+        {
+            "rol": "medico",
+            "username": "dr.hernandez",
+            "id_medico": 3,
+            "id_usuario": 6
+        },
+        {
+            "rol": "medico",
+            "username": "dr.rios",
+            "id_medico": 4,
+            "id_usuario": 7
+        },
+        {
+            "rol": "medico",
+            "username": "dr.salinas",
+            "id_medico": 5,
+            "id_usuario": 8
+        },
+        {
+            "rol": "medico",
+            "username": "dr.navarro",
+            "id_medico": 6,
+            "id_usuario": 9
+        },
+        {
+            "rol": "medico",
+            "username": "dr.molina",
+            "id_medico": 7,
+            "id_usuario": 10
+        },
+        {
+            "rol": "medico",
+            "username": "dr.cruz",
+            "id_medico": 8,
+            "id_usuario": 11
+        },
+        {
+            "rol": "medico",
+            "username": "dr.ramirez",
+            "id_medico": 9,
+            "id_usuario": 12
+        },
+        {
+            "rol": "medico",
+            "username": "dr.morales",
+            "id_medico": 10,
+            "id_usuario": 13
+        },
+        {
+            "rol": "medico",
+            "username": "dr.aguilar",
+            "id_medico": 11,
+            "id_usuario": 14
+        },
+        {
+            "rol": "medico",
+            "username": "dr.lopez",
+            "id_medico": 12,
+            "id_usuario": 15
+        },
+        {
+            "rol": "medico",
+            "username": "dr.vargas",
+            "id_medico": 13,
+            "id_usuario": 16
+        },
+        {
+            "rol": "medico",
+            "username": "dr.herrera",
+            "id_medico": 14,
+            "id_usuario": 17
+        },
+        {
+            "rol": "medico",
+            "username": "dr.castaneda",
+            "id_medico": 15,
+            "id_usuario": 18
+        }
+    ],
+    "pacientes": [
+        {
+            "curp": "MOME550606MDFRRLA1",
+            "sexo": "F",
+            "email": "elena.morales1@correo.mx",
+            "nombre": "Elena",
+            "telefono": "5510007919",
+            "apellidos": "Morales Moreno",
+            "id_paciente": 1,
+            "fecha_nacimiento": "1955-06-06"
+        },
+        {
+            "curp": "MOFH621109HDFRLCA2",
+            "sexo": "M",
+            "email": "hector.moreno2@correo.mx",
+            "nombre": "Héctor",
+            "telefono": "5510015838",
+            "apellidos": "Moreno Flores",
+            "id_paciente": 2,
+            "fecha_nacimiento": "1962-11-09"
+        },
+        {
+            "curp": "GOCG700414MDFNHDA3",
+            "sexo": "F",
+            "email": "guadalupe.gonzalez3@correo.mx",
+            "nombre": "Guadalupe",
+            "telefono": "5510023757",
+            "apellidos": "González Chávez",
+            "id_paciente": 3,
+            "fecha_nacimiento": "1970-04-14"
+        },
+        {
+            "curp": "REJM770917HDFYMNA4",
+            "sexo": "M",
+            "email": "manuel.reyes4@correo.mx",
+            "nombre": "Manuel",
+            "telefono": "5510031676",
+            "apellidos": "Reyes Jiménez",
+            "id_paciente": 4,
+            "fecha_nacimiento": "1977-09-17"
+        },
+        {
+            "curp": "AAGT850220MDFLRRA5",
+            "sexo": "F",
+            "email": "teresa.alvarez5@correo.mx",
+            "nombre": "Teresa",
+            "telefono": "5510039595",
+            "apellidos": "Álvarez García",
+            "id_paciente": 5,
+            "fecha_nacimiento": "1985-02-20"
+        },
+        {
+            "curp": "SAGL920726HDFNTSA6",
+            "sexo": "M",
+            "email": "luis.sanchez6@correo.mx",
+            "nombre": "Luis",
+            "telefono": "5510047514",
+            "apellidos": "Sánchez Gutiérrez",
+            "id_paciente": 6,
+            "fecha_nacimiento": "1992-07-26"
+        },
+        {
+            "curp": "GURD991230MDFTDNA7",
+            "sexo": "F",
+            "email": "daniela.gutierrez7@correo.mx",
+            "nombre": "Daniela",
+            "telefono": "5510055433",
+            "apellidos": "Gutiérrez Rodríguez",
+            "id_paciente": 7,
+            "fecha_nacimiento": "1999-12-30"
+        },
+        {
+            "curp": "JUOR070604HDFRRLA8",
+            "sexo": "M",
+            "email": "raul.juarez8@correo.mx",
+            "nombre": "Raúl",
+            "telefono": "5510063352",
+            "apellidos": "Juárez Ortiz",
+            "id_paciente": 8,
+            "fecha_nacimiento": "2007-06-04"
+        },
+        {
+            "curp": "FOCM141107MDFLRRA9",
+            "sexo": "F",
+            "email": "margarita.flores9@correo.mx",
+            "nombre": "Margarita",
+            "telefono": "5510071271",
+            "apellidos": "Flores Cruz",
+            "id_paciente": 9,
+            "fecha_nacimiento": "2014-11-07"
+        },
+        {
+            "curp": "AUAE520618HDFGLDB0",
+            "sexo": "M",
+            "email": "eduardo.aguilar10@correo.mx",
+            "nombre": "Eduardo",
+            "telefono": "5510079190",
+            "apellidos": "Aguilar Álvarez",
+            "id_paciente": 10,
+            "fecha_nacimiento": "1952-06-18"
+        },
+        {
+            "curp": "MAVC591122MDFRZLB1",
+            "sexo": "F",
+            "email": "claudia.martinez11@correo.mx",
+            "nombre": "Claudia",
+            "telefono": "5510087109",
+            "apellidos": "Martínez Vázquez",
+            "id_paciente": 11,
+            "fecha_nacimiento": "1959-11-22"
+        },
+        {
+            "curp": "VADF670427HDFZMRB2",
+            "sexo": "M",
+            "email": "francisco.vazquez12@correo.mx",
+            "nombre": "Francisco",
+            "telefono": "5510095028",
+            "apellidos": "Vázquez Domínguez",
+            "id_paciente": 12,
+            "fecha_nacimiento": "1967-04-27"
+        },
+        {
+            "curp": "CATA740930MDFSRLB3",
+            "sexo": "F",
+            "email": "alejandra.castillo13@correo.mx",
+            "nombre": "Alejandra",
+            "telefono": "5510102947",
+            "apellidos": "Castillo Torres",
+            "id_paciente": 13,
+            "fecha_nacimiento": "1974-09-30"
+        },
+        {
+            "curp": "ROGE820305HDFDNMB4",
+            "sexo": "M",
+            "email": "emilio.rodriguez14@correo.mx",
+            "nombre": "Emilio",
+            "telefono": "5510110866",
+            "apellidos": "Rodríguez González",
+            "id_paciente": 14,
+            "fecha_nacimiento": "1982-03-05"
+        },
+        {
+            "curp": "DIAL890808MDFZGTB5",
+            "sexo": "F",
+            "email": "leticia.diaz15@correo.mx",
+            "nombre": "Leticia",
+            "telefono": "5510118785",
+            "apellidos": "Díaz Aguilar",
+            "id_paciente": 15,
+            "fecha_nacimiento": "1989-08-08"
+        },
+        {
+            "curp": "CARR970111HDFHMFB6",
+            "sexo": "M",
+            "email": "rafael.chavez16@correo.mx",
+            "nombre": "Rafael",
+            "telefono": "5510126704",
+            "apellidos": "Chávez Ramírez",
+            "id_paciente": 16,
+            "fecha_nacimiento": "1997-01-11"
+        },
+        {
+            "curp": "RARP040616MDFMMLB7",
+            "sexo": "F",
+            "email": "paola.ramirez17@correo.mx",
+            "nombre": "Paola",
+            "telefono": "5510134623",
+            "apellidos": "Ramírez Romero",
+            "id_paciente": 17,
+            "fecha_nacimiento": "2004-06-16"
+        },
+        {
+            "curp": "RUMA111120HDFZRLB8",
+            "sexo": "M",
+            "email": "alejandro.ruiz18@correo.mx",
+            "nombre": "Alejandro",
+            "telefono": "5510142542",
+            "apellidos": "Ruiz Morales",
+            "id_paciente": 18,
+            "fecha_nacimiento": "2011-11-20"
+        },
+        {
+            "curp": "DOJI490701MDFMRSB9",
+            "sexo": "F",
+            "email": "isabel.dominguez19@correo.mx",
+            "nombre": "Isabel",
+            "telefono": "5510150461",
+            "apellidos": "Domínguez Juárez",
+            "id_paciente": 19,
+            "fecha_nacimiento": "1949-07-01"
+        },
+        {
+            "curp": "GODJ561204HDFMZSC0",
+            "sexo": "M",
+            "email": "jose.gomez20@correo.mx",
+            "nombre": "José",
+            "telefono": "5510158380",
+            "apellidos": "Gómez Díaz",
+            "id_paciente": 20,
+            "fecha_nacimiento": "1956-12-04"
+        },
+        {
+            "curp": "OILE640509MDFRPLC1",
+            "sexo": "F",
+            "email": "elena.ortiz21@correo.mx",
+            "nombre": "Elena",
+            "telefono": "5510166299",
+            "apellidos": "Ortiz López",
+            "id_paciente": 21,
+            "fecha_nacimiento": "1964-05-09"
+        },
+        {
+            "curp": "LOMH711013HDFPNCC2",
+            "sexo": "M",
+            "email": "hector.lopez22@correo.mx",
+            "nombre": "Héctor",
+            "telefono": "5510174218",
+            "apellidos": "López Mendoza",
+            "id_paciente": 22,
+            "fecha_nacimiento": "1971-10-13"
+        },
+        {
+            "curp": "JISG790318MDFMNDC3",
+            "sexo": "F",
+            "email": "guadalupe.jimenez23@correo.mx",
+            "nombre": "Guadalupe",
+            "telefono": "5510182137",
+            "apellidos": "Jiménez Sánchez",
+            "id_paciente": 23,
+            "fecha_nacimiento": "1979-03-18"
+        },
+        {
+            "curp": "ROCM860821HDFMSNC4",
+            "sexo": "M",
+            "email": "manuel.romero24@correo.mx",
+            "nombre": "Manuel",
+            "telefono": "5510190056",
+            "apellidos": "Romero Castillo",
+            "id_paciente": 24,
+            "fecha_nacimiento": "1986-08-21"
+        },
+        {
+            "curp": "PEGT940124MDFRMRC5",
+            "sexo": "F",
+            "email": "teresa.perez25@correo.mx",
+            "nombre": "Teresa",
+            "telefono": "5510197975",
+            "apellidos": "Pérez Gómez",
+            "id_paciente": 25,
+            "fecha_nacimiento": "1994-01-24"
+        },
+        {
+            "curp": "TORL010629HDFRVSC6",
+            "sexo": "M",
+            "email": "luis.torres26@correo.mx",
+            "nombre": "Luis",
+            "telefono": "5510205894",
+            "apellidos": "Torres Rivera",
+            "id_paciente": 26,
+            "fecha_nacimiento": "2001-06-29"
+        },
+        {
+            "curp": "RIRD081202MDFVYNC7",
+            "sexo": "F",
+            "email": "daniela.rivera27@correo.mx",
+            "nombre": "Daniela",
+            "telefono": "5510213813",
+            "apellidos": "Rivera Reyes",
+            "id_paciente": 27,
+            "fecha_nacimiento": "2008-12-02"
+        },
+        {
+            "curp": "CUMR160507HDFRRLC8",
+            "sexo": "M",
+            "email": "raul.cruz28@correo.mx",
+            "nombre": "Raúl",
+            "telefono": "5510221732",
+            "apellidos": "Cruz Martínez",
+            "id_paciente": 28,
+            "fecha_nacimiento": "2016-05-07"
+        },
+        {
+            "curp": "MERM531217MDFNZRC9",
+            "sexo": "F",
+            "email": "margarita.mendoza29@correo.mx",
+            "nombre": "Margarita",
+            "telefono": "5510229651",
+            "apellidos": "Mendoza Ruiz",
+            "id_paciente": 29,
+            "fecha_nacimiento": "1953-12-17"
+        },
+        {
+            "curp": "GAPE610522HDFRRDD0",
+            "sexo": "M",
+            "email": "eduardo.garcia30@correo.mx",
+            "nombre": "Eduardo",
+            "telefono": "5510237570",
+            "apellidos": "García Pérez",
+            "id_paciente": 30,
+            "fecha_nacimiento": "1961-05-22"
+        },
+        {
+            "curp": "MOMC681025MDFRRLD1",
+            "sexo": "F",
+            "email": "claudia.morales31@correo.mx",
+            "nombre": "Claudia",
+            "telefono": "5510245489",
+            "apellidos": "Morales Moreno",
+            "id_paciente": 31,
+            "fecha_nacimiento": "1968-10-25"
+        },
+        {
+            "curp": "MOFF760330HDFRLRD2",
+            "sexo": "M",
+            "email": "francisco.moreno32@correo.mx",
+            "nombre": "Francisco",
+            "telefono": "5510253408",
+            "apellidos": "Moreno Flores",
+            "id_paciente": 32,
+            "fecha_nacimiento": "1976-03-30"
+        },
+        {
+            "curp": "GOCA830903MDFNHLD3",
+            "sexo": "F",
+            "email": "alejandra.gonzalez33@correo.mx",
+            "nombre": "Alejandra",
+            "telefono": "5510261327",
+            "apellidos": "González Chávez",
+            "id_paciente": 33,
+            "fecha_nacimiento": "1983-09-03"
+        },
+        {
+            "curp": "REJE910206HDFYMMD4",
+            "sexo": "M",
+            "email": "emilio.reyes34@correo.mx",
+            "nombre": "Emilio",
+            "telefono": "5510269246",
+            "apellidos": "Reyes Jiménez",
+            "id_paciente": 34,
+            "fecha_nacimiento": "1991-02-06"
+        },
+        {
+            "curp": "AAGL980712MDFLRTD5",
+            "sexo": "F",
+            "email": "leticia.alvarez35@correo.mx",
+            "nombre": "Leticia",
+            "telefono": "5510277165",
+            "apellidos": "Álvarez García",
+            "id_paciente": 35,
+            "fecha_nacimiento": "1998-07-12"
+        },
+        {
+            "curp": "SAGR051215HDFNTFD6",
+            "sexo": "M",
+            "email": "rafael.sanchez36@correo.mx",
+            "nombre": "Rafael",
+            "telefono": "5510285084",
+            "apellidos": "Sánchez Gutiérrez",
+            "id_paciente": 36,
+            "fecha_nacimiento": "2005-12-15"
+        },
+        {
+            "curp": "GURP130520MDFTDLD7",
+            "sexo": "F",
+            "email": "paola.gutierrez37@correo.mx",
+            "nombre": "Paola",
+            "telefono": "5510293003",
+            "apellidos": "Gutiérrez Rodríguez",
+            "id_paciente": 37,
+            "fecha_nacimiento": "2013-05-20"
+        },
+        {
+            "curp": "JUOA501230HDFRRLD8",
+            "sexo": "M",
+            "email": "alejandro.juarez38@correo.mx",
+            "nombre": "Alejandro",
+            "telefono": "5510300922",
+            "apellidos": "Juárez Ortiz",
+            "id_paciente": 38,
+            "fecha_nacimiento": "1950-12-30"
+        },
+        {
+            "curp": "FOCI580604MDFLRSD9",
+            "sexo": "F",
+            "email": "isabel.flores39@correo.mx",
+            "nombre": "Isabel",
+            "telefono": "5510308841",
+            "apellidos": "Flores Cruz",
+            "id_paciente": 39,
+            "fecha_nacimiento": "1958-06-04"
+        },
+        {
+            "curp": "AUAJ651107HDFGLSE0",
+            "sexo": "M",
+            "email": "jose.aguilar40@correo.mx",
+            "nombre": "José",
+            "telefono": "5510316760",
+            "apellidos": "Aguilar Álvarez",
+            "id_paciente": 40,
+            "fecha_nacimiento": "1965-11-07"
+        },
+        {
+            "curp": "MAVE730412MDFRZLE1",
+            "sexo": "F",
+            "email": "elena.martinez41@correo.mx",
+            "nombre": "Elena",
+            "telefono": "5510324679",
+            "apellidos": "Martínez Vázquez",
+            "id_paciente": 41,
+            "fecha_nacimiento": "1973-04-12"
+        },
+        {
+            "curp": "VADH800915HDFZMCE2",
+            "sexo": "M",
+            "email": "hector.vazquez42@correo.mx",
+            "nombre": "Héctor",
+            "telefono": "5510332598",
+            "apellidos": "Vázquez Domínguez",
+            "id_paciente": 42,
+            "fecha_nacimiento": "1980-09-15"
+        },
+        {
+            "curp": "CATG880219MDFSRDE3",
+            "sexo": "F",
+            "email": "guadalupe.castillo43@correo.mx",
+            "nombre": "Guadalupe",
+            "telefono": "5510340517",
+            "apellidos": "Castillo Torres",
+            "id_paciente": 43,
+            "fecha_nacimiento": "1988-02-19"
+        },
+        {
+            "curp": "ROGM950725HDFDNNE4",
+            "sexo": "M",
+            "email": "manuel.rodriguez44@correo.mx",
+            "nombre": "Manuel",
+            "telefono": "5510348436",
+            "apellidos": "Rodríguez González",
+            "id_paciente": 44,
+            "fecha_nacimiento": "1995-07-25"
+        },
+        {
+            "curp": "DIAT021228MDFZGRE5",
+            "sexo": "F",
+            "email": "teresa.diaz45@correo.mx",
+            "nombre": "Teresa",
+            "telefono": "5510356355",
+            "apellidos": "Díaz Aguilar",
+            "id_paciente": 45,
+            "fecha_nacimiento": "2002-12-28"
+        },
+        {
+            "curp": "CARL100602HDFHMSE6",
+            "sexo": "M",
+            "email": "luis.chavez46@correo.mx",
+            "nombre": "Luis",
+            "telefono": "5510364274",
+            "apellidos": "Chávez Ramírez",
+            "id_paciente": 46,
+            "fecha_nacimiento": "2010-06-02"
+        },
+        {
+            "curp": "RARD480112MDFMMNE7",
+            "sexo": "F",
+            "email": "daniela.ramirez47@correo.mx",
+            "nombre": "Daniela",
+            "telefono": "5510372193",
+            "apellidos": "Ramírez Romero",
+            "id_paciente": 47,
+            "fecha_nacimiento": "1948-01-12"
+        },
+        {
+            "curp": "RUMR550617HDFZRLE8",
+            "sexo": "M",
+            "email": "raul.ruiz48@correo.mx",
+            "nombre": "Raúl",
+            "telefono": "5510380112",
+            "apellidos": "Ruiz Morales",
+            "id_paciente": 48,
+            "fecha_nacimiento": "1955-06-17"
+        },
+        {
+            "curp": "DOJM621120MDFMRRE9",
+            "sexo": "F",
+            "email": "margarita.dominguez49@correo.mx",
+            "nombre": "Margarita",
+            "telefono": "5510388031",
+            "apellidos": "Domínguez Juárez",
+            "id_paciente": 49,
+            "fecha_nacimiento": "1962-11-20"
+        },
+        {
+            "curp": "GODE700425HDFMZDF0",
+            "sexo": "M",
+            "email": "eduardo.gomez50@correo.mx",
+            "nombre": "Eduardo",
+            "telefono": "5510395950",
+            "apellidos": "Gómez Díaz",
+            "id_paciente": 50,
+            "fecha_nacimiento": "1970-04-25"
+        },
+        {
+            "curp": "OILC770928MDFRPLF1",
+            "sexo": "F",
+            "email": "claudia.ortiz51@correo.mx",
+            "nombre": "Claudia",
+            "telefono": "5510403869",
+            "apellidos": "Ortiz López",
+            "id_paciente": 51,
+            "fecha_nacimiento": "1977-09-28"
+        },
+        {
+            "curp": "LOMF850303HDFPNRF2",
+            "sexo": "M",
+            "email": "francisco.lopez52@correo.mx",
+            "nombre": "Francisco",
+            "telefono": "5510411788",
+            "apellidos": "López Mendoza",
+            "id_paciente": 52,
+            "fecha_nacimiento": "1985-03-03"
+        },
+        {
+            "curp": "JISA920806MDFMNLF3",
+            "sexo": "F",
+            "email": "alejandra.jimenez53@correo.mx",
+            "nombre": "Alejandra",
+            "telefono": "5510419707",
+            "apellidos": "Jiménez Sánchez",
+            "id_paciente": 53,
+            "fecha_nacimiento": "1992-08-06"
+        },
+        {
+            "curp": "ROCE000110HDFMSMF4",
+            "sexo": "M",
+            "email": "emilio.romero54@correo.mx",
+            "nombre": "Emilio",
+            "telefono": "5510427626",
+            "apellidos": "Romero Castillo",
+            "id_paciente": 54,
+            "fecha_nacimiento": "2000-01-10"
+        },
+        {
+            "curp": "PEGL070615MDFRMTF5",
+            "sexo": "F",
+            "email": "leticia.perez55@correo.mx",
+            "nombre": "Leticia",
+            "telefono": "5510435545",
+            "apellidos": "Pérez Gómez",
+            "id_paciente": 55,
+            "fecha_nacimiento": "2007-06-15"
+        },
+        {
+            "curp": "TORR141118HDFRVFF6",
+            "sexo": "M",
+            "email": "rafael.torres56@correo.mx",
+            "nombre": "Rafael",
+            "telefono": "5510443464",
+            "apellidos": "Torres Rivera",
+            "id_paciente": 56,
+            "fecha_nacimiento": "2014-11-18"
+        },
+        {
+            "curp": "RIRP520629MDFVYLF7",
+            "sexo": "F",
+            "email": "paola.rivera57@correo.mx",
+            "nombre": "Paola",
+            "telefono": "5510451383",
+            "apellidos": "Rivera Reyes",
+            "id_paciente": 57,
+            "fecha_nacimiento": "1952-06-29"
+        },
+        {
+            "curp": "CUMA591203HDFRRLF8",
+            "sexo": "M",
+            "email": "alejandro.cruz58@correo.mx",
+            "nombre": "Alejandro",
+            "telefono": "5510459302",
+            "apellidos": "Cruz Martínez",
+            "id_paciente": 58,
+            "fecha_nacimiento": "1959-12-03"
+        },
+        {
+            "curp": "MERI670508MDFNZSF9",
+            "sexo": "F",
+            "email": "isabel.mendoza59@correo.mx",
+            "nombre": "Isabel",
+            "telefono": "5510467221",
+            "apellidos": "Mendoza Ruiz",
+            "id_paciente": 59,
+            "fecha_nacimiento": "1967-05-08"
+        },
+        {
+            "curp": "GAPJ741011HDFRRSG0",
+            "sexo": "M",
+            "email": "jose.garcia60@correo.mx",
+            "nombre": "José",
+            "telefono": "5510475140",
+            "apellidos": "García Pérez",
+            "id_paciente": 60,
+            "fecha_nacimiento": "1974-10-11"
+        },
+        {
+            "curp": "MOME820316MDFRRLG1",
+            "sexo": "F",
+            "email": "elena.morales61@correo.mx",
+            "nombre": "Elena",
+            "telefono": "5510483059",
+            "apellidos": "Morales Moreno",
+            "id_paciente": 61,
+            "fecha_nacimiento": "1982-03-16"
+        },
+        {
+            "curp": "MOFH890819HDFRLCG2",
+            "sexo": "M",
+            "email": "hector.moreno62@correo.mx",
+            "nombre": "Héctor",
+            "telefono": "5510490978",
+            "apellidos": "Moreno Flores",
+            "id_paciente": 62,
+            "fecha_nacimiento": "1989-08-19"
+        },
+        {
+            "curp": "GOCG970122MDFNHDG3",
+            "sexo": "F",
+            "email": "guadalupe.gonzalez63@correo.mx",
+            "nombre": "Guadalupe",
+            "telefono": "5510498897",
+            "apellidos": "González Chávez",
+            "id_paciente": 63,
+            "fecha_nacimiento": "1997-01-22"
+        },
+        {
+            "curp": "REJM040627HDFYMNG4",
+            "sexo": "M",
+            "email": "manuel.reyes64@correo.mx",
+            "nombre": "Manuel",
+            "telefono": "5510506816",
+            "apellidos": "Reyes Jiménez",
+            "id_paciente": 64,
+            "fecha_nacimiento": "2004-06-27"
+        },
+        {
+            "curp": "AAGT111201MDFLRRG5",
+            "sexo": "F",
+            "email": "teresa.alvarez65@correo.mx",
+            "nombre": "Teresa",
+            "telefono": "5510514735",
+            "apellidos": "Álvarez García",
+            "id_paciente": 65,
+            "fecha_nacimiento": "2011-12-01"
+        },
+        {
+            "curp": "SAGL490712HDFNTSG6",
+            "sexo": "M",
+            "email": "luis.sanchez66@correo.mx",
+            "nombre": "Luis",
+            "telefono": "5510522654",
+            "apellidos": "Sánchez Gutiérrez",
+            "id_paciente": 66,
+            "fecha_nacimiento": "1949-07-12"
+        },
+        {
+            "curp": "GURD561215MDFTDNG7",
+            "sexo": "F",
+            "email": "daniela.gutierrez67@correo.mx",
+            "nombre": "Daniela",
+            "telefono": "5510530573",
+            "apellidos": "Gutiérrez Rodríguez",
+            "id_paciente": 67,
+            "fecha_nacimiento": "1956-12-15"
+        },
+        {
+            "curp": "JUOR640520HDFRRLG8",
+            "sexo": "M",
+            "email": "raul.juarez68@correo.mx",
+            "nombre": "Raúl",
+            "telefono": "5510538492",
+            "apellidos": "Juárez Ortiz",
+            "id_paciente": 68,
+            "fecha_nacimiento": "1964-05-20"
+        },
+        {
+            "curp": "FOCM711024MDFLRRG9",
+            "sexo": "F",
+            "email": "margarita.flores69@correo.mx",
+            "nombre": "Margarita",
+            "telefono": "5510546411",
+            "apellidos": "Flores Cruz",
+            "id_paciente": 69,
+            "fecha_nacimiento": "1971-10-24"
+        },
+        {
+            "curp": "AUAE790329HDFGLDH0",
+            "sexo": "M",
+            "email": "eduardo.aguilar70@correo.mx",
+            "nombre": "Eduardo",
+            "telefono": "5510554330",
+            "apellidos": "Aguilar Álvarez",
+            "id_paciente": 70,
+            "fecha_nacimiento": "1979-03-29"
+        },
+        {
+            "curp": "MAVC860901MDFRZLH1",
+            "sexo": "F",
+            "email": "claudia.martinez71@correo.mx",
+            "nombre": "Claudia",
+            "telefono": "5510562249",
+            "apellidos": "Martínez Vázquez",
+            "id_paciente": 71,
+            "fecha_nacimiento": "1986-09-01"
+        },
+        {
+            "curp": "VADF940204HDFZMRH2",
+            "sexo": "M",
+            "email": "francisco.vazquez72@correo.mx",
+            "nombre": "Francisco",
+            "telefono": "5510570168",
+            "apellidos": "Vázquez Domínguez",
+            "id_paciente": 72,
+            "fecha_nacimiento": "1994-02-04"
+        },
+        {
+            "curp": "CATA010710MDFSRLH3",
+            "sexo": "F",
+            "email": "alejandra.castillo73@correo.mx",
+            "nombre": "Alejandra",
+            "telefono": "5510578087",
+            "apellidos": "Castillo Torres",
+            "id_paciente": 73,
+            "fecha_nacimiento": "2001-07-10"
+        },
+        {
+            "curp": "ROGE081213HDFDNMH4",
+            "sexo": "M",
+            "email": "emilio.rodriguez74@correo.mx",
+            "nombre": "Emilio",
+            "telefono": "5510586006",
+            "apellidos": "Rodríguez González",
+            "id_paciente": 74,
+            "fecha_nacimiento": "2008-12-13"
+        },
+        {
+            "curp": "DIAL160518MDFZGTH5",
+            "sexo": "F",
+            "email": "leticia.diaz75@correo.mx",
+            "nombre": "Leticia",
+            "telefono": "5510593925",
+            "apellidos": "Díaz Aguilar",
+            "id_paciente": 75,
+            "fecha_nacimiento": "2016-05-18"
+        },
+        {
+            "curp": "CARR531228HDFHMFH6",
+            "sexo": "M",
+            "email": "rafael.chavez76@correo.mx",
+            "nombre": "Rafael",
+            "telefono": "5510601844",
+            "apellidos": "Chávez Ramírez",
+            "id_paciente": 76,
+            "fecha_nacimiento": "1953-12-28"
+        },
+        {
+            "curp": "RARP610602MDFMMLH7",
+            "sexo": "F",
+            "email": "paola.ramirez77@correo.mx",
+            "nombre": "Paola",
+            "telefono": "5510609763",
+            "apellidos": "Ramírez Romero",
+            "id_paciente": 77,
+            "fecha_nacimiento": "1961-06-02"
+        },
+        {
+            "curp": "RUMA681105HDFZRLH8",
+            "sexo": "M",
+            "email": "alejandro.ruiz78@correo.mx",
+            "nombre": "Alejandro",
+            "telefono": "5510617682",
+            "apellidos": "Ruiz Morales",
+            "id_paciente": 78,
+            "fecha_nacimiento": "1968-11-05"
+        },
+        {
+            "curp": "DOJI760410MDFMRSH9",
+            "sexo": "F",
+            "email": "isabel.dominguez79@correo.mx",
+            "nombre": "Isabel",
+            "telefono": "5510625601",
+            "apellidos": "Domínguez Juárez",
+            "id_paciente": 79,
+            "fecha_nacimiento": "1976-04-10"
+        },
+        {
+            "curp": "GODJ830914HDFMZSI0",
+            "sexo": "M",
+            "email": "jose.gomez80@correo.mx",
+            "nombre": "José",
+            "telefono": "5510633520",
+            "apellidos": "Gómez Díaz",
+            "id_paciente": 80,
+            "fecha_nacimiento": "1983-09-14"
+        },
+        {
+            "curp": "OILE910217MDFRPLI1",
+            "sexo": "F",
+            "email": "elena.ortiz81@correo.mx",
+            "nombre": "Elena",
+            "telefono": "5510641439",
+            "apellidos": "Ortiz López",
+            "id_paciente": 81,
+            "fecha_nacimiento": "1991-02-17"
+        },
+        {
+            "curp": "LOMH980723HDFPNCI2",
+            "sexo": "M",
+            "email": "hector.lopez82@correo.mx",
+            "nombre": "Héctor",
+            "telefono": "5510649358",
+            "apellidos": "López Mendoza",
+            "id_paciente": 82,
+            "fecha_nacimiento": "1998-07-23"
+        },
+        {
+            "curp": "JISG051226MDFMNDI3",
+            "sexo": "F",
+            "email": "guadalupe.jimenez83@correo.mx",
+            "nombre": "Guadalupe",
+            "telefono": "5510657277",
+            "apellidos": "Jiménez Sánchez",
+            "id_paciente": 83,
+            "fecha_nacimiento": "2005-12-26"
+        },
+        {
+            "curp": "ROCM130531HDFMSNI4",
+            "sexo": "M",
+            "email": "manuel.romero84@correo.mx",
+            "nombre": "Manuel",
+            "telefono": "5510665196",
+            "apellidos": "Romero Castillo",
+            "id_paciente": 84,
+            "fecha_nacimiento": "2013-05-31"
+        },
+        {
+            "curp": "PEGT510110MDFRMRI5",
+            "sexo": "F",
+            "email": "teresa.perez85@correo.mx",
+            "nombre": "Teresa",
+            "telefono": "5510673115",
+            "apellidos": "Pérez Gómez",
+            "id_paciente": 85,
+            "fecha_nacimiento": "1951-01-10"
+        },
+        {
+            "curp": "TORL580615HDFRVSI6",
+            "sexo": "M",
+            "email": "luis.torres86@correo.mx",
+            "nombre": "Luis",
+            "telefono": "5510681034",
+            "apellidos": "Torres Rivera",
+            "id_paciente": 86,
+            "fecha_nacimiento": "1958-06-15"
+        },
+        {
+            "curp": "RIRD651118MDFVYNI7",
+            "sexo": "F",
+            "email": "daniela.rivera87@correo.mx",
+            "nombre": "Daniela",
+            "telefono": "5510688953",
+            "apellidos": "Rivera Reyes",
+            "id_paciente": 87,
+            "fecha_nacimiento": "1965-11-18"
+        },
+        {
+            "curp": "CUMR730423HDFRRLI8",
+            "sexo": "M",
+            "email": "raul.cruz88@correo.mx",
+            "nombre": "Raúl",
+            "telefono": "5510696872",
+            "apellidos": "Cruz Martínez",
+            "id_paciente": 88,
+            "fecha_nacimiento": "1973-04-23"
+        },
+        {
+            "curp": "MERM800926MDFNZRI9",
+            "sexo": "F",
+            "email": "margarita.mendoza89@correo.mx",
+            "nombre": "Margarita",
+            "telefono": "5510704791",
+            "apellidos": "Mendoza Ruiz",
+            "id_paciente": 89,
+            "fecha_nacimiento": "1980-09-26"
+        },
+        {
+            "curp": "GAPE880301HDFRRDJ0",
+            "sexo": "M",
+            "email": "eduardo.garcia90@correo.mx",
+            "nombre": "Eduardo",
+            "telefono": "5510712710",
+            "apellidos": "García Pérez",
+            "id_paciente": 90,
+            "fecha_nacimiento": "1988-03-01"
+        },
+        {
+            "curp": "MOMC950805MDFRRLJ1",
+            "sexo": "F",
+            "email": "claudia.morales91@correo.mx",
+            "nombre": "Claudia",
+            "telefono": "5510720629",
+            "apellidos": "Morales Moreno",
+            "id_paciente": 91,
+            "fecha_nacimiento": "1995-08-05"
+        },
+        {
+            "curp": "MOFF030108HDFRLRJ2",
+            "sexo": "M",
+            "email": "francisco.moreno92@correo.mx",
+            "nombre": "Francisco",
+            "telefono": "5510728548",
+            "apellidos": "Moreno Flores",
+            "id_paciente": 92,
+            "fecha_nacimiento": "2003-01-08"
+        },
+        {
+            "curp": "GOCA100613MDFNHLJ3",
+            "sexo": "F",
+            "email": "alejandra.gonzalez93@correo.mx",
+            "nombre": "Alejandra",
+            "telefono": "5510736467",
+            "apellidos": "González Chávez",
+            "id_paciente": 93,
+            "fecha_nacimiento": "2010-06-13"
+        },
+        {
+            "curp": "REJE480123HDFYMMJ4",
+            "sexo": "M",
+            "email": "emilio.reyes94@correo.mx",
+            "nombre": "Emilio",
+            "telefono": "5510744386",
+            "apellidos": "Reyes Jiménez",
+            "id_paciente": 94,
+            "fecha_nacimiento": "1948-01-23"
+        },
+        {
+            "curp": "AAGL550628MDFLRTJ5",
+            "sexo": "F",
+            "email": "leticia.alvarez95@correo.mx",
+            "nombre": "Leticia",
+            "telefono": "5510752305",
+            "apellidos": "Álvarez García",
+            "id_paciente": 95,
+            "fecha_nacimiento": "1955-06-28"
+        },
+        {
+            "curp": "SAGR621201HDFNTFJ6",
+            "sexo": "M",
+            "email": "rafael.sanchez96@correo.mx",
+            "nombre": "Rafael",
+            "telefono": "5510760224",
+            "apellidos": "Sánchez Gutiérrez",
+            "id_paciente": 96,
+            "fecha_nacimiento": "1962-12-01"
+        },
+        {
+            "curp": "GURP700506MDFTDLJ7",
+            "sexo": "F",
+            "email": "paola.gutierrez97@correo.mx",
+            "nombre": "Paola",
+            "telefono": "5510768143",
+            "apellidos": "Gutiérrez Rodríguez",
+            "id_paciente": 97,
+            "fecha_nacimiento": "1970-05-06"
+        },
+        {
+            "curp": "JUOA771009HDFRRLJ8",
+            "sexo": "M",
+            "email": "alejandro.juarez98@correo.mx",
+            "nombre": "Alejandro",
+            "telefono": "5510776062",
+            "apellidos": "Juárez Ortiz",
+            "id_paciente": 98,
+            "fecha_nacimiento": "1977-10-09"
+        },
+        {
+            "curp": "FOCI850314MDFLRSJ9",
+            "sexo": "F",
+            "email": "isabel.flores99@correo.mx",
+            "nombre": "Isabel",
+            "telefono": "5510783981",
+            "apellidos": "Flores Cruz",
+            "id_paciente": 99,
+            "fecha_nacimiento": "1985-03-14"
+        },
+        {
+            "curp": "AUAJ920817HDFGLSK0",
+            "sexo": "M",
+            "email": "jose.aguilar100@correo.mx",
+            "nombre": "José",
+            "telefono": "5510791900",
+            "apellidos": "Aguilar Álvarez",
+            "id_paciente": 100,
+            "fecha_nacimiento": "1992-08-17"
+        }
+    ],
+    "hospitales": [
+        {
+            "ciudad": "Ciudad de México",
+            "nombre": "Hospital Centro",
+            "direccion": "Av. Juárez 120, Col. Centro",
+            "id_hospital": 1
+        },
+        {
+            "ciudad": "Ciudad de México",
+            "nombre": "Hospital del Valle",
+            "direccion": "Av. Insurgentes Sur 1450, Col. del Valle",
+            "id_hospital": 2
+        },
+        {
+            "ciudad": "Ciudad de México",
+            "nombre": "Clínica Norte",
+            "direccion": "Calz. Vallejo 880, Col. Industrial Vallejo",
+            "id_hospital": 3
+        }
+    ],
+    "consultorios": [
+        {
+            "piso": 1,
+            "numero": "101",
+            "id_hospital": 1,
+            "id_consultorio": 1
+        },
+        {
+            "piso": 1,
+            "numero": "102",
+            "id_hospital": 1,
+            "id_consultorio": 2
+        },
+        {
+            "piso": 1,
+            "numero": "103",
+            "id_hospital": 1,
+            "id_consultorio": 3
+        },
+        {
+            "piso": 1,
+            "numero": "104",
+            "id_hospital": 1,
+            "id_consultorio": 4
+        },
+        {
+            "piso": 2,
+            "numero": "201",
+            "id_hospital": 2,
+            "id_consultorio": 5
+        },
+        {
+            "piso": 2,
+            "numero": "202",
+            "id_hospital": 2,
+            "id_consultorio": 6
+        },
+        {
+            "piso": 2,
+            "numero": "203",
+            "id_hospital": 2,
+            "id_consultorio": 7
+        },
+        {
+            "piso": 2,
+            "numero": "204",
+            "id_hospital": 2,
+            "id_consultorio": 8
+        },
+        {
+            "piso": 1,
+            "numero": "10",
+            "id_hospital": 3,
+            "id_consultorio": 9
+        },
+        {
+            "piso": 1,
+            "numero": "11",
+            "id_hospital": 3,
+            "id_consultorio": 10
+        },
+        {
+            "piso": 1,
+            "numero": "12",
+            "id_hospital": 3,
+            "id_consultorio": 11
+        },
+        {
+            "piso": 1,
+            "numero": "13",
+            "id_hospital": 3,
+            "id_consultorio": 12
+        }
+    ],
+    "generado_por": "db/postgres/04_seed.sql",
+    "zona_horaria": "America/Mexico_City",
+    "resumen_citas": {
+        "agendada": 90,
+        "atendida": 280,
+        "cancelada": 50,
+        "confirmada": 45,
+        "no_asistio": 35
+    },
+    "especialidades": [
+        {
+            "nombre": "Medicina General",
+            "id_especialidad": 1
+        },
+        {
+            "nombre": "Cardiología",
+            "id_especialidad": 2
+        },
+        {
+            "nombre": "Pediatría",
+            "id_especialidad": 3
+        },
+        {
+            "nombre": "Neurología",
+            "id_especialidad": 4
+        },
+        {
+            "nombre": "Dermatología",
+            "id_especialidad": 5
+        },
+        {
+            "nombre": "Ginecología y Obstetricia",
+            "id_especialidad": 6
+        },
+        {
+            "nombre": "Traumatología y Ortopedia",
+            "id_especialidad": 7
+        },
+        {
+            "nombre": "Endocrinología",
+            "id_especialidad": 8
+        }
+    ],
+    "citas_atendidas": [
+        {
+            "fin": "2026-09-21T08:30:00-06:00",
+            "inicio": "2026-09-21T08:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 1,
+            "id_medico": 1,
+            "id_paciente": 8,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-21T08:30:00-06:00",
+            "inicio": "2026-09-21T08:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 2,
+            "id_medico": 2,
+            "id_paciente": 15,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-21T08:30:00-06:00",
+            "inicio": "2026-09-21T08:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 3,
+            "id_medico": 3,
+            "id_paciente": 22,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-21T09:30:00-06:00",
+            "inicio": "2026-09-21T09:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 4,
+            "id_medico": 4,
+            "id_paciente": 29,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-09-21T09:30:00-06:00",
+            "inicio": "2026-09-21T09:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 6,
+            "id_medico": 9,
+            "id_paciente": 43,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-09-21T09:30:00-06:00",
+            "inicio": "2026-09-21T09:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 7,
+            "id_medico": 10,
+            "id_paciente": 50,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-09-21T09:30:00-06:00",
+            "inicio": "2026-09-21T09:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 8,
+            "id_medico": 14,
+            "id_paciente": 57,
+            "id_consultorio": 11,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-09-21T15:30:00-06:00",
+            "inicio": "2026-09-21T15:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 9,
+            "id_medico": 5,
+            "id_paciente": 64,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-09-21T15:30:00-06:00",
+            "inicio": "2026-09-21T15:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 11,
+            "id_medico": 11,
+            "id_paciente": 78,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-21T15:30:00-06:00",
+            "inicio": "2026-09-21T15:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 12,
+            "id_medico": 12,
+            "id_paciente": 85,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-09-21T15:30:00-06:00",
+            "inicio": "2026-09-21T15:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 13,
+            "id_medico": 13,
+            "id_paciente": 92,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-21T15:30:00-06:00",
+            "inicio": "2026-09-21T15:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 14,
+            "id_medico": 15,
+            "id_paciente": 99,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-22T13:00:00-06:00",
+            "inicio": "2026-09-22T12:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 16,
+            "id_medico": 6,
+            "id_paciente": 13,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-22T18:00:00-06:00",
+            "inicio": "2026-09-22T17:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 17,
+            "id_medico": 7,
+            "id_paciente": 20,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-22T19:30:00-06:00",
+            "inicio": "2026-09-22T19:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 18,
+            "id_medico": 14,
+            "id_paciente": 27,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-09-23T09:00:00-06:00",
+            "inicio": "2026-09-23T08:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 19,
+            "id_medico": 1,
+            "id_paciente": 34,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-23T09:00:00-06:00",
+            "inicio": "2026-09-23T08:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 21,
+            "id_medico": 3,
+            "id_paciente": 48,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-23T10:00:00-06:00",
+            "inicio": "2026-09-23T09:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 22,
+            "id_medico": 4,
+            "id_paciente": 55,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-09-23T10:00:00-06:00",
+            "inicio": "2026-09-23T09:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 23,
+            "id_medico": 9,
+            "id_paciente": 62,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-09-23T10:00:00-06:00",
+            "inicio": "2026-09-23T09:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 24,
+            "id_medico": 10,
+            "id_paciente": 69,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-09-23T16:30:00-06:00",
+            "inicio": "2026-09-23T16:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 26,
+            "id_medico": 11,
+            "id_paciente": 83,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-23T16:30:00-06:00",
+            "inicio": "2026-09-23T16:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 27,
+            "id_medico": 13,
+            "id_paciente": 90,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-23T17:00:00-06:00",
+            "inicio": "2026-09-23T16:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 28,
+            "id_medico": 12,
+            "id_paciente": 97,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-09-23T17:00:00-06:00",
+            "inicio": "2026-09-23T16:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 29,
+            "id_medico": 15,
+            "id_paciente": 4,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-24T11:30:00-06:00",
+            "inicio": "2026-09-24T11:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 31,
+            "id_medico": 6,
+            "id_paciente": 18,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-24T17:00:00-06:00",
+            "inicio": "2026-09-24T16:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 32,
+            "id_medico": 7,
+            "id_paciente": 25,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-24T18:30:00-06:00",
+            "inicio": "2026-09-24T18:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 33,
+            "id_medico": 14,
+            "id_paciente": 32,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-09-25T09:30:00-06:00",
+            "inicio": "2026-09-25T09:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 34,
+            "id_medico": 1,
+            "id_paciente": 39,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-25T09:30:00-06:00",
+            "inicio": "2026-09-25T09:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 36,
+            "id_medico": 3,
+            "id_paciente": 53,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-25T10:30:00-06:00",
+            "inicio": "2026-09-25T10:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 37,
+            "id_medico": 4,
+            "id_paciente": 60,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-09-25T10:30:00-06:00",
+            "inicio": "2026-09-25T10:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 38,
+            "id_medico": 9,
+            "id_paciente": 67,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-09-25T10:30:00-06:00",
+            "inicio": "2026-09-25T10:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 39,
+            "id_medico": 10,
+            "id_paciente": 74,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-09-25T18:00:00-06:00",
+            "inicio": "2026-09-25T17:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 41,
+            "id_medico": 11,
+            "id_paciente": 88,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-25T18:00:00-06:00",
+            "inicio": "2026-09-25T17:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 42,
+            "id_medico": 13,
+            "id_paciente": 95,
+            "id_consultorio": 5,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-09-25T18:30:00-06:00",
+            "inicio": "2026-09-25T18:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 43,
+            "id_medico": 12,
+            "id_paciente": 2,
+            "id_consultorio": 9,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-09-25T18:30:00-06:00",
+            "inicio": "2026-09-25T18:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 44,
+            "id_medico": 15,
+            "id_paciente": 9,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-28T19:00:00-06:00",
+            "inicio": "2026-09-28T18:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 46,
+            "id_medico": 5,
+            "id_paciente": 23,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-09-28T20:00:00-06:00",
+            "inicio": "2026-09-28T19:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 47,
+            "id_medico": 12,
+            "id_paciente": 30,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-09-28T20:00:00-06:00",
+            "inicio": "2026-09-28T19:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 48,
+            "id_medico": 15,
+            "id_paciente": 37,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-29T10:30:00-06:00",
+            "inicio": "2026-09-29T10:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 49,
+            "id_medico": 1,
+            "id_paciente": 44,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-29T10:30:00-06:00",
+            "inicio": "2026-09-29T10:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 51,
+            "id_medico": 3,
+            "id_paciente": 58,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-09-29T10:30:00-06:00",
+            "inicio": "2026-09-29T10:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 52,
+            "id_medico": 6,
+            "id_paciente": 65,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-29T11:00:00-06:00",
+            "inicio": "2026-09-29T10:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 53,
+            "id_medico": 4,
+            "id_paciente": 72,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-09-29T11:00:00-06:00",
+            "inicio": "2026-09-29T10:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 54,
+            "id_medico": 9,
+            "id_paciente": 79,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-09-29T13:30:00-06:00",
+            "inicio": "2026-09-29T13:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 56,
+            "id_medico": 8,
+            "id_paciente": 93,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-09-29T16:00:00-06:00",
+            "inicio": "2026-09-29T15:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 57,
+            "id_medico": 7,
+            "id_paciente": 100,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-29T18:00:00-06:00",
+            "inicio": "2026-09-29T17:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 58,
+            "id_medico": 14,
+            "id_paciente": 7,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-09-29T19:00:00-06:00",
+            "inicio": "2026-09-29T18:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 59,
+            "id_medico": 11,
+            "id_paciente": 14,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-09-30T14:00:00-06:00",
+            "inicio": "2026-09-30T13:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 61,
+            "id_medico": 6,
+            "id_paciente": 28,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-30T19:00:00-06:00",
+            "inicio": "2026-09-30T18:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 62,
+            "id_medico": 7,
+            "id_paciente": 35,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-09-30T20:00:00-06:00",
+            "inicio": "2026-09-30T19:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 63,
+            "id_medico": 5,
+            "id_paciente": 42,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-01T11:00:00-06:00",
+            "inicio": "2026-10-01T10:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 64,
+            "id_medico": 1,
+            "id_paciente": 49,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-01T11:00:00-06:00",
+            "inicio": "2026-10-01T10:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 66,
+            "id_medico": 3,
+            "id_paciente": 63,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-01T11:30:00-06:00",
+            "inicio": "2026-10-01T11:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 67,
+            "id_medico": 4,
+            "id_paciente": 70,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-01T11:30:00-06:00",
+            "inicio": "2026-10-01T11:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 68,
+            "id_medico": 9,
+            "id_paciente": 77,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-01T11:30:00-06:00",
+            "inicio": "2026-10-01T11:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 69,
+            "id_medico": 10,
+            "id_paciente": 84,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-02T15:30:00-06:00",
+            "inicio": "2026-10-02T15:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 71,
+            "id_medico": 11,
+            "id_paciente": 98,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-02T15:30:00-06:00",
+            "inicio": "2026-10-02T15:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 72,
+            "id_medico": 13,
+            "id_paciente": 5,
+            "id_consultorio": 5,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-02T16:30:00-06:00",
+            "inicio": "2026-10-02T16:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 73,
+            "id_medico": 12,
+            "id_paciente": 12,
+            "id_consultorio": 9,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-02T16:30:00-06:00",
+            "inicio": "2026-10-02T16:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 74,
+            "id_medico": 15,
+            "id_paciente": 19,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-05T12:00:00-06:00",
+            "inicio": "2026-10-05T11:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 76,
+            "id_medico": 1,
+            "id_paciente": 33,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-05T12:00:00-06:00",
+            "inicio": "2026-10-05T11:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 77,
+            "id_medico": 2,
+            "id_paciente": 40,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-05T12:00:00-06:00",
+            "inicio": "2026-10-05T11:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 78,
+            "id_medico": 3,
+            "id_paciente": 47,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-05T12:00:00-06:00",
+            "inicio": "2026-10-05T11:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 79,
+            "id_medico": 4,
+            "id_paciente": 54,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-05T12:00:00-06:00",
+            "inicio": "2026-10-05T11:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 81,
+            "id_medico": 10,
+            "id_paciente": 68,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-05T12:30:00-06:00",
+            "inicio": "2026-10-05T12:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 82,
+            "id_medico": 6,
+            "id_paciente": 75,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-05T16:00:00-06:00",
+            "inicio": "2026-10-05T15:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 83,
+            "id_medico": 5,
+            "id_paciente": 82,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-05T18:00:00-06:00",
+            "inicio": "2026-10-05T17:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 84,
+            "id_medico": 7,
+            "id_paciente": 89,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-05T18:00:00-06:00",
+            "inicio": "2026-10-05T17:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 86,
+            "id_medico": 15,
+            "id_paciente": 3,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-06T11:30:00-06:00",
+            "inicio": "2026-10-06T11:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 87,
+            "id_medico": 8,
+            "id_paciente": 10,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-10-06T16:30:00-06:00",
+            "inicio": "2026-10-06T16:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 88,
+            "id_medico": 11,
+            "id_paciente": 17,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-06T16:30:00-06:00",
+            "inicio": "2026-10-06T16:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 89,
+            "id_medico": 13,
+            "id_paciente": 24,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-07T11:30:00-06:00",
+            "inicio": "2026-10-07T11:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 91,
+            "id_medico": 6,
+            "id_paciente": 38,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-07T12:30:00-06:00",
+            "inicio": "2026-10-07T12:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 92,
+            "id_medico": 1,
+            "id_paciente": 45,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-07T12:30:00-06:00",
+            "inicio": "2026-10-07T12:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 93,
+            "id_medico": 2,
+            "id_paciente": 52,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-07T12:30:00-06:00",
+            "inicio": "2026-10-07T12:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 94,
+            "id_medico": 3,
+            "id_paciente": 59,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-07T13:00:00-06:00",
+            "inicio": "2026-10-07T12:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 96,
+            "id_medico": 9,
+            "id_paciente": 73,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-07T13:00:00-06:00",
+            "inicio": "2026-10-07T12:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 97,
+            "id_medico": 10,
+            "id_paciente": 80,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-07T17:00:00-06:00",
+            "inicio": "2026-10-07T16:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 98,
+            "id_medico": 7,
+            "id_paciente": 87,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-07T17:30:00-06:00",
+            "inicio": "2026-10-07T17:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 99,
+            "id_medico": 5,
+            "id_paciente": 94,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-07T19:30:00-06:00",
+            "inicio": "2026-10-07T19:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 101,
+            "id_medico": 15,
+            "id_paciente": 8,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-08T12:30:00-06:00",
+            "inicio": "2026-10-08T12:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 102,
+            "id_medico": 8,
+            "id_paciente": 15,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-10-08T15:30:00-06:00",
+            "inicio": "2026-10-08T15:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 103,
+            "id_medico": 14,
+            "id_paciente": 22,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-10-08T18:00:00-06:00",
+            "inicio": "2026-10-08T17:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 104,
+            "id_medico": 11,
+            "id_paciente": 29,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-09T13:00:00-06:00",
+            "inicio": "2026-10-09T12:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 106,
+            "id_medico": 1,
+            "id_paciente": 43,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-09T13:00:00-06:00",
+            "inicio": "2026-10-09T12:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 107,
+            "id_medico": 2,
+            "id_paciente": 50,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-09T13:00:00-06:00",
+            "inicio": "2026-10-09T12:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 108,
+            "id_medico": 3,
+            "id_paciente": 57,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-09T13:30:00-06:00",
+            "inicio": "2026-10-09T13:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 109,
+            "id_medico": 4,
+            "id_paciente": 64,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-09T13:30:00-06:00",
+            "inicio": "2026-10-09T13:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 111,
+            "id_medico": 10,
+            "id_paciente": 78,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-09T18:30:00-06:00",
+            "inicio": "2026-10-09T18:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 112,
+            "id_medico": 5,
+            "id_paciente": 85,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-12T10:00:00-06:00",
+            "inicio": "2026-10-12T09:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 113,
+            "id_medico": 6,
+            "id_paciente": 92,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-12T14:00:00-06:00",
+            "inicio": "2026-10-12T13:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 114,
+            "id_medico": 14,
+            "id_paciente": 99,
+            "id_consultorio": 11,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-10-12T16:00:00-06:00",
+            "inicio": "2026-10-12T15:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 116,
+            "id_medico": 12,
+            "id_paciente": 13,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-12T16:00:00-06:00",
+            "inicio": "2026-10-12T15:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 117,
+            "id_medico": 15,
+            "id_paciente": 20,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-12T19:00:00-06:00",
+            "inicio": "2026-10-12T18:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 118,
+            "id_medico": 11,
+            "id_paciente": 27,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-12T19:00:00-06:00",
+            "inicio": "2026-10-12T18:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 119,
+            "id_medico": 13,
+            "id_paciente": 34,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-13T09:30:00-06:00",
+            "inicio": "2026-10-13T09:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 121,
+            "id_medico": 8,
+            "id_paciente": 48,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-10-13T13:30:00-06:00",
+            "inicio": "2026-10-13T13:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 122,
+            "id_medico": 6,
+            "id_paciente": 55,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-13T14:00:00-06:00",
+            "inicio": "2026-10-13T13:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 123,
+            "id_medico": 1,
+            "id_paciente": 62,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-13T14:00:00-06:00",
+            "inicio": "2026-10-13T13:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 124,
+            "id_medico": 2,
+            "id_paciente": 69,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-13T14:00:00-06:00",
+            "inicio": "2026-10-13T13:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 126,
+            "id_medico": 4,
+            "id_paciente": 83,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-13T14:00:00-06:00",
+            "inicio": "2026-10-13T13:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 127,
+            "id_medico": 9,
+            "id_paciente": 90,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-13T14:00:00-06:00",
+            "inicio": "2026-10-13T13:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 128,
+            "id_medico": 10,
+            "id_paciente": 97,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-13T19:00:00-06:00",
+            "inicio": "2026-10-13T18:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 129,
+            "id_medico": 7,
+            "id_paciente": 4,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-14T18:00:00-06:00",
+            "inicio": "2026-10-14T17:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 131,
+            "id_medico": 12,
+            "id_paciente": 18,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-14T18:00:00-06:00",
+            "inicio": "2026-10-14T17:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 132,
+            "id_medico": 15,
+            "id_paciente": 25,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-15T10:30:00-06:00",
+            "inicio": "2026-10-15T10:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 133,
+            "id_medico": 8,
+            "id_paciente": 32,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-10-15T12:30:00-06:00",
+            "inicio": "2026-10-15T12:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 134,
+            "id_medico": 6,
+            "id_paciente": 39,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-15T15:30:00-06:00",
+            "inicio": "2026-10-15T15:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 136,
+            "id_medico": 13,
+            "id_paciente": 53,
+            "id_consultorio": 5,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-15T17:30:00-06:00",
+            "inicio": "2026-10-15T17:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 137,
+            "id_medico": 7,
+            "id_paciente": 60,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-16T08:30:00-06:00",
+            "inicio": "2026-10-16T08:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 138,
+            "id_medico": 1,
+            "id_paciente": 67,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-16T08:30:00-06:00",
+            "inicio": "2026-10-16T08:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 139,
+            "id_medico": 2,
+            "id_paciente": 74,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-16T09:30:00-06:00",
+            "inicio": "2026-10-16T09:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 141,
+            "id_medico": 4,
+            "id_paciente": 88,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-16T09:30:00-06:00",
+            "inicio": "2026-10-16T09:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 142,
+            "id_medico": 9,
+            "id_paciente": 95,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-16T09:30:00-06:00",
+            "inicio": "2026-10-16T09:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 143,
+            "id_medico": 10,
+            "id_paciente": 2,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-16T16:00:00-06:00",
+            "inicio": "2026-10-16T15:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 144,
+            "id_medico": 5,
+            "id_paciente": 9,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-16T19:30:00-06:00",
+            "inicio": "2026-10-16T19:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 146,
+            "id_medico": 15,
+            "id_paciente": 23,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-17T12:00:00-06:00",
+            "inicio": "2026-10-17T11:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 147,
+            "id_medico": 8,
+            "id_paciente": 30,
+            "id_consultorio": 11,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-10-19T12:00:00-06:00",
+            "inicio": "2026-10-19T11:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 148,
+            "id_medico": 14,
+            "id_paciente": 37,
+            "id_consultorio": 11,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-10-19T16:30:00-06:00",
+            "inicio": "2026-10-19T16:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 149,
+            "id_medico": 11,
+            "id_paciente": 44,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-19T17:00:00-06:00",
+            "inicio": "2026-10-19T16:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 151,
+            "id_medico": 5,
+            "id_paciente": 58,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-20T09:30:00-06:00",
+            "inicio": "2026-10-20T09:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 152,
+            "id_medico": 1,
+            "id_paciente": 65,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-20T09:30:00-06:00",
+            "inicio": "2026-10-20T09:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 153,
+            "id_medico": 2,
+            "id_paciente": 72,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-20T09:30:00-06:00",
+            "inicio": "2026-10-20T09:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 154,
+            "id_medico": 3,
+            "id_paciente": 79,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-20T10:00:00-06:00",
+            "inicio": "2026-10-20T09:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 156,
+            "id_medico": 9,
+            "id_paciente": 93,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-20T10:00:00-06:00",
+            "inicio": "2026-10-20T09:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 157,
+            "id_medico": 10,
+            "id_paciente": 100,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-20T11:00:00-06:00",
+            "inicio": "2026-10-20T10:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 158,
+            "id_medico": 6,
+            "id_paciente": 7,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-20T14:00:00-06:00",
+            "inicio": "2026-10-20T13:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 159,
+            "id_medico": 8,
+            "id_paciente": 14,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-10-21T11:30:00-06:00",
+            "inicio": "2026-10-21T11:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 161,
+            "id_medico": 14,
+            "id_paciente": 28,
+            "id_consultorio": 11,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-10-21T16:00:00-06:00",
+            "inicio": "2026-10-21T15:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 162,
+            "id_medico": 12,
+            "id_paciente": 35,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-21T16:00:00-06:00",
+            "inicio": "2026-10-21T15:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 163,
+            "id_medico": 15,
+            "id_paciente": 42,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-21T18:00:00-06:00",
+            "inicio": "2026-10-21T17:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 164,
+            "id_medico": 5,
+            "id_paciente": 49,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-21T18:00:00-06:00",
+            "inicio": "2026-10-21T17:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 166,
+            "id_medico": 13,
+            "id_paciente": 63,
+            "id_consultorio": 5,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-22T09:30:00-06:00",
+            "inicio": "2026-10-22T09:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 167,
+            "id_medico": 6,
+            "id_paciente": 70,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-22T10:00:00-06:00",
+            "inicio": "2026-10-22T09:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 168,
+            "id_medico": 1,
+            "id_paciente": 77,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-22T10:00:00-06:00",
+            "inicio": "2026-10-22T09:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 169,
+            "id_medico": 2,
+            "id_paciente": 84,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-22T10:30:00-06:00",
+            "inicio": "2026-10-22T10:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 171,
+            "id_medico": 4,
+            "id_paciente": 98,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-22T10:30:00-06:00",
+            "inicio": "2026-10-22T10:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 172,
+            "id_medico": 9,
+            "id_paciente": 5,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-22T10:30:00-06:00",
+            "inicio": "2026-10-22T10:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 173,
+            "id_medico": 10,
+            "id_paciente": 12,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-22T15:30:00-06:00",
+            "inicio": "2026-10-22T15:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 174,
+            "id_medico": 7,
+            "id_paciente": 19,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-23T17:30:00-06:00",
+            "inicio": "2026-10-23T17:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 176,
+            "id_medico": 15,
+            "id_paciente": 33,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-23T19:00:00-06:00",
+            "inicio": "2026-10-23T18:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 177,
+            "id_medico": 11,
+            "id_paciente": 40,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-23T19:00:00-06:00",
+            "inicio": "2026-10-23T18:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 178,
+            "id_medico": 13,
+            "id_paciente": 47,
+            "id_consultorio": 5,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-23T19:30:00-06:00",
+            "inicio": "2026-10-23T19:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 179,
+            "id_medico": 5,
+            "id_paciente": 54,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-26T10:30:00-06:00",
+            "inicio": "2026-10-26T10:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 181,
+            "id_medico": 1,
+            "id_paciente": 68,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-26T10:30:00-06:00",
+            "inicio": "2026-10-26T10:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 182,
+            "id_medico": 2,
+            "id_paciente": 75,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-26T10:30:00-06:00",
+            "inicio": "2026-10-26T10:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 183,
+            "id_medico": 3,
+            "id_paciente": 82,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-26T10:30:00-06:00",
+            "inicio": "2026-10-26T10:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 184,
+            "id_medico": 14,
+            "id_paciente": 89,
+            "id_consultorio": 11,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-10-26T11:30:00-06:00",
+            "inicio": "2026-10-26T11:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 186,
+            "id_medico": 9,
+            "id_paciente": 3,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-26T11:30:00-06:00",
+            "inicio": "2026-10-26T11:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 187,
+            "id_medico": 10,
+            "id_paciente": 10,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-26T13:30:00-06:00",
+            "inicio": "2026-10-26T13:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 188,
+            "id_medico": 6,
+            "id_paciente": 17,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-26T18:30:00-06:00",
+            "inicio": "2026-10-26T18:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 189,
+            "id_medico": 7,
+            "id_paciente": 24,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-26T19:00:00-06:00",
+            "inicio": "2026-10-26T18:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 191,
+            "id_medico": 15,
+            "id_paciente": 38,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-27T12:00:00-06:00",
+            "inicio": "2026-10-27T11:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 192,
+            "id_medico": 8,
+            "id_paciente": 45,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-10-28T10:00:00-06:00",
+            "inicio": "2026-10-28T09:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 193,
+            "id_medico": 14,
+            "id_paciente": 52,
+            "id_consultorio": 11,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-10-28T11:30:00-06:00",
+            "inicio": "2026-10-28T11:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 194,
+            "id_medico": 1,
+            "id_paciente": 59,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-28T11:30:00-06:00",
+            "inicio": "2026-10-28T11:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 196,
+            "id_medico": 3,
+            "id_paciente": 73,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-28T12:00:00-06:00",
+            "inicio": "2026-10-28T11:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 197,
+            "id_medico": 4,
+            "id_paciente": 80,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-28T12:00:00-06:00",
+            "inicio": "2026-10-28T11:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 198,
+            "id_medico": 6,
+            "id_paciente": 87,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-28T12:00:00-06:00",
+            "inicio": "2026-10-28T11:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 199,
+            "id_medico": 9,
+            "id_paciente": 94,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-28T15:30:00-06:00",
+            "inicio": "2026-10-28T15:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 201,
+            "id_medico": 5,
+            "id_paciente": 8,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-10-28T15:30:00-06:00",
+            "inicio": "2026-10-28T15:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 202,
+            "id_medico": 11,
+            "id_paciente": 15,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-28T15:30:00-06:00",
+            "inicio": "2026-10-28T15:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 203,
+            "id_medico": 13,
+            "id_paciente": 22,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-28T17:30:00-06:00",
+            "inicio": "2026-10-28T17:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 204,
+            "id_medico": 7,
+            "id_paciente": 29,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-10-29T20:00:00-06:00",
+            "inicio": "2026-10-29T19:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 206,
+            "id_medico": 14,
+            "id_paciente": 43,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-10-30T12:00:00-06:00",
+            "inicio": "2026-10-30T11:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 207,
+            "id_medico": 1,
+            "id_paciente": 50,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-30T12:00:00-06:00",
+            "inicio": "2026-10-30T11:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 208,
+            "id_medico": 2,
+            "id_paciente": 57,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-30T12:00:00-06:00",
+            "inicio": "2026-10-30T11:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 209,
+            "id_medico": 3,
+            "id_paciente": 64,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-10-30T12:30:00-06:00",
+            "inicio": "2026-10-30T12:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 211,
+            "id_medico": 9,
+            "id_paciente": 78,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-30T12:30:00-06:00",
+            "inicio": "2026-10-30T12:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 212,
+            "id_medico": 10,
+            "id_paciente": 85,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-10-30T15:30:00-06:00",
+            "inicio": "2026-10-30T15:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 213,
+            "id_medico": 12,
+            "id_paciente": 92,
+            "id_consultorio": 9,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-10-30T15:30:00-06:00",
+            "inicio": "2026-10-30T15:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 214,
+            "id_medico": 15,
+            "id_paciente": 99,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-30T16:30:00-06:00",
+            "inicio": "2026-10-30T16:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 216,
+            "id_medico": 11,
+            "id_paciente": 13,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-10-30T16:30:00-06:00",
+            "inicio": "2026-10-30T16:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 217,
+            "id_medico": 13,
+            "id_paciente": 20,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-02T10:30:00-06:00",
+            "inicio": "2026-11-02T10:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 218,
+            "id_medico": 6,
+            "id_paciente": 27,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-02T16:30:00-06:00",
+            "inicio": "2026-11-02T16:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 219,
+            "id_medico": 7,
+            "id_paciente": 34,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-02T17:00:00-06:00",
+            "inicio": "2026-11-02T16:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 221,
+            "id_medico": 15,
+            "id_paciente": 48,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-02T18:00:00-06:00",
+            "inicio": "2026-11-02T17:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 222,
+            "id_medico": 5,
+            "id_paciente": 55,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-03T10:00:00-06:00",
+            "inicio": "2026-11-03T09:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 223,
+            "id_medico": 8,
+            "id_paciente": 62,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-11-03T13:00:00-06:00",
+            "inicio": "2026-11-03T12:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 224,
+            "id_medico": 1,
+            "id_paciente": 69,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-03T13:00:00-06:00",
+            "inicio": "2026-11-03T12:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 226,
+            "id_medico": 3,
+            "id_paciente": 83,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-03T13:00:00-06:00",
+            "inicio": "2026-11-03T12:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 227,
+            "id_medico": 4,
+            "id_paciente": 90,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-03T13:00:00-06:00",
+            "inicio": "2026-11-03T12:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 228,
+            "id_medico": 9,
+            "id_paciente": 97,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-03T13:00:00-06:00",
+            "inicio": "2026-11-03T12:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 229,
+            "id_medico": 10,
+            "id_paciente": 4,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-03T18:00:00-06:00",
+            "inicio": "2026-11-03T17:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 231,
+            "id_medico": 13,
+            "id_paciente": 18,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-03T19:30:00-06:00",
+            "inicio": "2026-11-03T19:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 232,
+            "id_medico": 14,
+            "id_paciente": 25,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-11-04T09:30:00-06:00",
+            "inicio": "2026-11-04T09:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 233,
+            "id_medico": 6,
+            "id_paciente": 32,
+            "id_consultorio": 3,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-04T15:30:00-06:00",
+            "inicio": "2026-11-04T15:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 234,
+            "id_medico": 7,
+            "id_paciente": 39,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-04T18:30:00-06:00",
+            "inicio": "2026-11-04T18:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 236,
+            "id_medico": 15,
+            "id_paciente": 53,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-04T19:00:00-06:00",
+            "inicio": "2026-11-04T18:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 237,
+            "id_medico": 5,
+            "id_paciente": 60,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-05T11:00:00-06:00",
+            "inicio": "2026-11-05T10:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 238,
+            "id_medico": 8,
+            "id_paciente": 67,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-11-05T13:00:00-06:00",
+            "inicio": "2026-11-05T12:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 239,
+            "id_medico": 6,
+            "id_paciente": 74,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-05T13:30:00-06:00",
+            "inicio": "2026-11-05T13:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 241,
+            "id_medico": 2,
+            "id_paciente": 88,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-05T13:30:00-06:00",
+            "inicio": "2026-11-05T13:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 242,
+            "id_medico": 3,
+            "id_paciente": 95,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-05T13:30:00-06:00",
+            "inicio": "2026-11-05T13:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 243,
+            "id_medico": 4,
+            "id_paciente": 2,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-05T13:30:00-06:00",
+            "inicio": "2026-11-05T13:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 244,
+            "id_medico": 9,
+            "id_paciente": 9,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-05T18:30:00-06:00",
+            "inicio": "2026-11-05T18:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 246,
+            "id_medico": 7,
+            "id_paciente": 23,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-05T18:30:00-06:00",
+            "inicio": "2026-11-05T18:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 247,
+            "id_medico": 14,
+            "id_paciente": 30,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-11-05T19:00:00-06:00",
+            "inicio": "2026-11-05T18:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 248,
+            "id_medico": 11,
+            "id_paciente": 37,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-05T19:00:00-06:00",
+            "inicio": "2026-11-05T18:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 249,
+            "id_medico": 13,
+            "id_paciente": 44,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-09T15:30:00-06:00",
+            "inicio": "2026-11-09T15:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 251,
+            "id_medico": 5,
+            "id_paciente": 58,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-09T15:30:00-06:00",
+            "inicio": "2026-11-09T15:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 252,
+            "id_medico": 12,
+            "id_paciente": 65,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-09T15:30:00-06:00",
+            "inicio": "2026-11-09T15:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 253,
+            "id_medico": 15,
+            "id_paciente": 72,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-10T08:30:00-06:00",
+            "inicio": "2026-11-10T08:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 254,
+            "id_medico": 1,
+            "id_paciente": 79,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-10T08:30:00-06:00",
+            "inicio": "2026-11-10T08:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 256,
+            "id_medico": 3,
+            "id_paciente": 93,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-10T09:30:00-06:00",
+            "inicio": "2026-11-10T09:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 257,
+            "id_medico": 4,
+            "id_paciente": 100,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-10T09:30:00-06:00",
+            "inicio": "2026-11-10T09:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 258,
+            "id_medico": 9,
+            "id_paciente": 7,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-10T09:30:00-06:00",
+            "inicio": "2026-11-10T09:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 259,
+            "id_medico": 10,
+            "id_paciente": 14,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-10T15:30:00-06:00",
+            "inicio": "2026-11-10T15:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 261,
+            "id_medico": 11,
+            "id_paciente": 28,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-10T15:30:00-06:00",
+            "inicio": "2026-11-10T15:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 262,
+            "id_medico": 13,
+            "id_paciente": 35,
+            "id_consultorio": 5,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-10T17:30:00-06:00",
+            "inicio": "2026-11-10T17:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 263,
+            "id_medico": 7,
+            "id_paciente": 42,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-10T18:00:00-06:00",
+            "inicio": "2026-11-10T17:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 264,
+            "id_medico": 14,
+            "id_paciente": 49,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-11-11T17:00:00-06:00",
+            "inicio": "2026-11-11T16:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 266,
+            "id_medico": 12,
+            "id_paciente": 63,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-11T17:00:00-06:00",
+            "inicio": "2026-11-11T16:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 267,
+            "id_medico": 15,
+            "id_paciente": 70,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-12T09:00:00-06:00",
+            "inicio": "2026-11-12T08:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 268,
+            "id_medico": 1,
+            "id_paciente": 77,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-12T09:00:00-06:00",
+            "inicio": "2026-11-12T08:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 269,
+            "id_medico": 2,
+            "id_paciente": 84,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-12T09:30:00-06:00",
+            "inicio": "2026-11-12T09:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 271,
+            "id_medico": 8,
+            "id_paciente": 98,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-11-12T10:00:00-06:00",
+            "inicio": "2026-11-12T09:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 272,
+            "id_medico": 4,
+            "id_paciente": 5,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-12T10:00:00-06:00",
+            "inicio": "2026-11-12T09:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 273,
+            "id_medico": 9,
+            "id_paciente": 12,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-12T10:00:00-06:00",
+            "inicio": "2026-11-12T09:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 274,
+            "id_medico": 10,
+            "id_paciente": 19,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-12T16:00:00-06:00",
+            "inicio": "2026-11-12T15:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 276,
+            "id_medico": 7,
+            "id_paciente": 33,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-12T16:30:00-06:00",
+            "inicio": "2026-11-12T16:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 277,
+            "id_medico": 11,
+            "id_paciente": 40,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-12T16:30:00-06:00",
+            "inicio": "2026-11-12T16:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 278,
+            "id_medico": 13,
+            "id_paciente": 47,
+            "id_consultorio": 5,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-12T17:00:00-06:00",
+            "inicio": "2026-11-12T16:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 279,
+            "id_medico": 14,
+            "id_paciente": 54,
+            "id_consultorio": 3,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-11-13T18:30:00-06:00",
+            "inicio": "2026-11-13T18:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 281,
+            "id_medico": 12,
+            "id_paciente": 68,
+            "id_consultorio": 9,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-13T18:30:00-06:00",
+            "inicio": "2026-11-13T18:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 282,
+            "id_medico": 15,
+            "id_paciente": 75,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-14T10:30:00-06:00",
+            "inicio": "2026-11-14T10:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 283,
+            "id_medico": 8,
+            "id_paciente": 82,
+            "id_consultorio": 11,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-11-17T09:30:00-06:00",
+            "inicio": "2026-11-17T09:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 284,
+            "id_medico": 1,
+            "id_paciente": 89,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-17T09:30:00-06:00",
+            "inicio": "2026-11-17T09:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 286,
+            "id_medico": 3,
+            "id_paciente": 3,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-17T10:30:00-06:00",
+            "inicio": "2026-11-17T10:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 287,
+            "id_medico": 4,
+            "id_paciente": 10,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-17T10:30:00-06:00",
+            "inicio": "2026-11-17T10:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 288,
+            "id_medico": 9,
+            "id_paciente": 17,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-17T10:30:00-06:00",
+            "inicio": "2026-11-17T10:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 289,
+            "id_medico": 10,
+            "id_paciente": 24,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-17T14:00:00-06:00",
+            "inicio": "2026-11-17T13:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 291,
+            "id_medico": 6,
+            "id_paciente": 38,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-17T18:00:00-06:00",
+            "inicio": "2026-11-17T17:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 292,
+            "id_medico": 11,
+            "id_paciente": 45,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-17T18:00:00-06:00",
+            "inicio": "2026-11-17T17:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 293,
+            "id_medico": 13,
+            "id_paciente": 52,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-17T19:00:00-06:00",
+            "inicio": "2026-11-17T18:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 294,
+            "id_medico": 7,
+            "id_paciente": 59,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-18T19:00:00-06:00",
+            "inicio": "2026-11-18T18:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 296,
+            "id_medico": 5,
+            "id_paciente": 73,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-18T20:00:00-06:00",
+            "inicio": "2026-11-18T19:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 297,
+            "id_medico": 12,
+            "id_paciente": 80,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-18T20:00:00-06:00",
+            "inicio": "2026-11-18T19:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 298,
+            "id_medico": 15,
+            "id_paciente": 87,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-19T10:30:00-06:00",
+            "inicio": "2026-11-19T10:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 299,
+            "id_medico": 1,
+            "id_paciente": 94,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-19T10:30:00-06:00",
+            "inicio": "2026-11-19T10:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 301,
+            "id_medico": 3,
+            "id_paciente": 8,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-19T11:00:00-06:00",
+            "inicio": "2026-11-19T10:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 302,
+            "id_medico": 4,
+            "id_paciente": 15,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-19T11:00:00-06:00",
+            "inicio": "2026-11-19T10:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 303,
+            "id_medico": 9,
+            "id_paciente": 22,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-19T11:00:00-06:00",
+            "inicio": "2026-11-19T10:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 304,
+            "id_medico": 10,
+            "id_paciente": 29,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-19T13:30:00-06:00",
+            "inicio": "2026-11-19T13:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 306,
+            "id_medico": 8,
+            "id_paciente": 43,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-11-19T18:00:00-06:00",
+            "inicio": "2026-11-19T17:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 307,
+            "id_medico": 7,
+            "id_paciente": 50,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-19T19:00:00-06:00",
+            "inicio": "2026-11-19T18:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 308,
+            "id_medico": 11,
+            "id_paciente": 57,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-19T19:00:00-06:00",
+            "inicio": "2026-11-19T18:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 309,
+            "id_medico": 13,
+            "id_paciente": 64,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-23T09:30:00-06:00",
+            "inicio": "2026-11-23T09:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 311,
+            "id_medico": 14,
+            "id_paciente": 78,
+            "id_consultorio": 11,
+            "id_especialidad": 8
+        },
+        {
+            "fin": "2026-11-23T11:00:00-06:00",
+            "inicio": "2026-11-23T10:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 312,
+            "id_medico": 1,
+            "id_paciente": 85,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-23T11:00:00-06:00",
+            "inicio": "2026-11-23T10:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 313,
+            "id_medico": 2,
+            "id_paciente": 92,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-23T11:00:00-06:00",
+            "inicio": "2026-11-23T10:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 314,
+            "id_medico": 3,
+            "id_paciente": 99,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-23T11:30:00-06:00",
+            "inicio": "2026-11-23T11:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 316,
+            "id_medico": 9,
+            "id_paciente": 13,
+            "id_consultorio": 8,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-23T11:30:00-06:00",
+            "inicio": "2026-11-23T11:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 317,
+            "id_medico": 10,
+            "id_paciente": 20,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-23T16:30:00-06:00",
+            "inicio": "2026-11-23T16:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 318,
+            "id_medico": 12,
+            "id_paciente": 27,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-23T16:30:00-06:00",
+            "inicio": "2026-11-23T16:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 319,
+            "id_medico": 15,
+            "id_paciente": 34,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-24T11:30:00-06:00",
+            "inicio": "2026-11-24T11:00:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 321,
+            "id_medico": 6,
+            "id_paciente": 48,
+            "id_consultorio": 7,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-24T15:30:00-06:00",
+            "inicio": "2026-11-24T15:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 322,
+            "id_medico": 11,
+            "id_paciente": 55,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-24T15:30:00-06:00",
+            "inicio": "2026-11-24T15:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 323,
+            "id_medico": 13,
+            "id_paciente": 62,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-24T17:00:00-06:00",
+            "inicio": "2026-11-24T16:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 324,
+            "id_medico": 7,
+            "id_paciente": 69,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-25T12:00:00-06:00",
+            "inicio": "2026-11-25T11:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 326,
+            "id_medico": 1,
+            "id_paciente": 83,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-25T12:00:00-06:00",
+            "inicio": "2026-11-25T11:30:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 327,
+            "id_medico": 2,
+            "id_paciente": 90,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-25T12:00:00-06:00",
+            "inicio": "2026-11-25T11:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 328,
+            "id_medico": 3,
+            "id_paciente": 97,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-25T12:00:00-06:00",
+            "inicio": "2026-11-25T11:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 329,
+            "id_medico": 4,
+            "id_paciente": 4,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-25T12:00:00-06:00",
+            "inicio": "2026-11-25T11:30:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 331,
+            "id_medico": 10,
+            "id_paciente": 18,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-25T16:00:00-06:00",
+            "inicio": "2026-11-25T15:30:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 332,
+            "id_medico": 5,
+            "id_paciente": 25,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-25T18:00:00-06:00",
+            "inicio": "2026-11-25T17:30:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 333,
+            "id_medico": 12,
+            "id_paciente": 32,
+            "id_consultorio": 2,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-25T18:00:00-06:00",
+            "inicio": "2026-11-25T17:30:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 334,
+            "id_medico": 15,
+            "id_paciente": 39,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-26T11:30:00-06:00",
+            "inicio": "2026-11-26T11:00:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 336,
+            "id_medico": 8,
+            "id_paciente": 53,
+            "id_consultorio": 4,
+            "id_especialidad": 5
+        },
+        {
+            "fin": "2026-11-26T16:00:00-06:00",
+            "inicio": "2026-11-26T15:30:00-06:00",
+            "motivo": "Seguimiento",
+            "id_cita": 337,
+            "id_medico": 7,
+            "id_paciente": 60,
+            "id_consultorio": 10,
+            "id_especialidad": 4
+        },
+        {
+            "fin": "2026-11-26T16:30:00-06:00",
+            "inicio": "2026-11-26T16:00:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 338,
+            "id_medico": 11,
+            "id_paciente": 67,
+            "id_consultorio": 1,
+            "id_especialidad": 7
+        },
+        {
+            "fin": "2026-11-26T16:30:00-06:00",
+            "inicio": "2026-11-26T16:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 339,
+            "id_medico": 13,
+            "id_paciente": 74,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-27T12:30:00-06:00",
+            "inicio": "2026-11-27T12:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 341,
+            "id_medico": 1,
+            "id_paciente": 88,
+            "id_consultorio": 1,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-27T12:30:00-06:00",
+            "inicio": "2026-11-27T12:00:00-06:00",
+            "motivo": "Valoración prequirúrgica",
+            "id_cita": 342,
+            "id_medico": 2,
+            "id_paciente": 95,
+            "id_consultorio": 5,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-27T12:30:00-06:00",
+            "inicio": "2026-11-27T12:00:00-06:00",
+            "motivo": "Ajuste de medicamento",
+            "id_cita": 343,
+            "id_medico": 3,
+            "id_paciente": 2,
+            "id_consultorio": 9,
+            "id_especialidad": 1
+        },
+        {
+            "fin": "2026-11-27T13:00:00-06:00",
+            "inicio": "2026-11-27T12:30:00-06:00",
+            "motivo": "Consulta de primera vez",
+            "id_cita": 344,
+            "id_medico": 4,
+            "id_paciente": 9,
+            "id_consultorio": 2,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-27T13:00:00-06:00",
+            "inicio": "2026-11-27T12:30:00-06:00",
+            "motivo": "Revisión de estudios",
+            "id_cita": 346,
+            "id_medico": 10,
+            "id_paciente": 23,
+            "id_consultorio": 12,
+            "id_especialidad": 6
+        },
+        {
+            "fin": "2026-11-27T17:30:00-06:00",
+            "inicio": "2026-11-27T17:00:00-06:00",
+            "motivo": "Control de tratamiento",
+            "id_cita": 347,
+            "id_medico": 5,
+            "id_paciente": 30,
+            "id_consultorio": 6,
+            "id_especialidad": 3
+        },
+        {
+            "fin": "2026-11-27T19:30:00-06:00",
+            "inicio": "2026-11-27T19:00:00-06:00",
+            "motivo": "Dolor persistente",
+            "id_cita": 348,
+            "id_medico": 12,
+            "id_paciente": 37,
+            "id_consultorio": 9,
+            "id_especialidad": 2
+        },
+        {
+            "fin": "2026-11-27T19:30:00-06:00",
+            "inicio": "2026-11-27T19:00:00-06:00",
+            "motivo": "Chequeo anual",
+            "id_cita": 349,
+            "id_medico": 15,
+            "id_paciente": 44,
+            "id_consultorio": 7,
+            "id_especialidad": 7
+        }
+    ]
+}
