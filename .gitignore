@@ -24,3 +24,8 @@ respaldos/
 .DS_Store
 .idea/
 .vscode/
+
+# MongoDB: CA, certificado del servidor y keyFile del replica set
+db/mongo/config/secrets/
+keyfile
+backups/
