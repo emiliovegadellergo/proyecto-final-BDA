@@ -24,3 +24,8 @@ respaldos/
 .DS_Store
 .idea/
 .vscode/
+
+# App e infraestructura
+app/.streamlit/secrets.toml
+infra/backup/rclone/rclone.conf
+!infra/certs/
