@@ -1,0 +1,151 @@
+# MediRed: PostgreSQL 16 + MongoDB 7 (replica set) + servicio de respaldo.
+#
+# Mismo archivo en la Mac (OrbStack) y en la VM de la nube:
+#   cd infra
+#   cp .env.example .env            # y cambia TODAS las contraseñas
+#   ./certs/gen_certs.sh <IP-o-DNS-de-la-VM>
+#   docker compose up -d --build
+#
+# La app (Streamlit) corre fuera de este compose: en local con
+# `streamlit run app/streamlit_app.py` o publicada en Streamlit Community Cloud.
+
+name: medired
+
+x-limites: &limites
+  restart: always
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  postgres:
+    <<: *limites
+    image: postgres:16
+    container_name: medired-postgres
+    environment:
+      POSTGRES_DB: medired
+      POSTGRES_USER: ${PG_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${PG_SUPERUSER_PASSWORD:?define PG_SUPERUSER_PASSWORD en .env}
+      POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"
+      PG_APP_LOGIN_PASSWORD: ${PG_APP_LOGIN_PASSWORD:?}
+      PG_APP_ADMIN_PASSWORD: ${PG_APP_ADMIN_PASSWORD:?}
+      PG_APP_RECEPCION_PASSWORD: ${PG_APP_RECEPCION_PASSWORD:?}
+      PG_APP_MEDICO_PASSWORD: ${PG_APP_MEDICO_PASSWORD:?}
+      PG_APP_RESPALDO_PASSWORD: ${PG_APP_RESPALDO_PASSWORD:?}
+      PG_TOKEN_SECRET: ${PG_TOKEN_SECRET:?}
+      TZ: America/Mexico_City
+    # La configuración es la del rol relacional (db/postgres/config): SSL,
+    # scram-sha-256, pg_hba.conf solo hostssl para usuarios app_*, logs.
+    # Postgres exige que la llave privada pertenezca a postgres con 0600; se
+    # copia desde el volumen de certificados (solo lectura) antes de arrancar.
+    entrypoint:
+      - bash
+      - -c
+      - |
+        install -d -o postgres -g postgres -m 700 /etc/postgresql/certs
+        install -o postgres -g postgres -m 600 /certs/server.key /etc/postgresql/certs/server.key
+        install -o postgres -g postgres -m 644 /certs/server.crt /etc/postgresql/certs/server.crt
+        install -o postgres -g postgres -m 644 /certs/ca.crt /etc/postgresql/certs/ca.crt
+        exec docker-entrypoint.sh "$$@"
+      - --
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../db/postgres/init:/docker-entrypoint-initdb.d:ro
+      - ../db/postgres/config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ../db/postgres/config/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./certs:/certs:ro
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${PG_PUBLIC_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d medired"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    deploy:
+      resources:
+        limits: { memory: 1g }
+
+  mongo:
+    <<: *limites
+    image: mongo:7
+    container_name: medired-mongo
+    hostname: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?define MONGO_ROOT_PASSWORD en .env}
+      MONGO_INITDB_DATABASE: medired
+      MONGO_APP_ADMIN_PASSWORD: ${MONGO_APP_ADMIN_PASSWORD:?}
+      MONGO_APP_RECEPCION_PASSWORD: ${MONGO_APP_RECEPCION_PASSWORD:?}
+      MONGO_APP_MEDICO_PASSWORD: ${MONGO_APP_MEDICO_PASSWORD:?}
+      MONGO_APP_RESPALDO_PASSWORD: ${MONGO_APP_RESPALDO_PASSWORD:?}
+      TZ: America/Mexico_City
+    # mongod.conf es el del rol no relacional (db/mongo/config): requireTLS,
+    # auth SCRAM-SHA-256, keyFile y replica set rs0. El keyFile y la llave TLS
+    # deben pertenecer a mongodb (uid 999) con 0400; se copian antes de arrancar.
+    entrypoint:
+      - bash
+      - -c
+      - |
+        install -d -o mongodb -g mongodb -m 700 /etc/mongo/secrets
+        install -o mongodb -g mongodb -m 400 /certs/mongo-keyfile /etc/mongo/secrets/keyfile
+        install -o mongodb -g mongodb -m 400 /certs/server.pem /etc/mongo/secrets/mongo.pem
+        install -o mongodb -g mongodb -m 444 /certs/ca.crt /etc/mongo/secrets/ca.pem
+        install -d -o mongodb -g mongodb /var/log/mongodb
+        exec docker-entrypoint.sh "$$@"
+      - --
+    command: ["mongod", "--config", "/etc/mongo/mongod.conf"]
+    volumes:
+      - mongodata:/data/db
+      - ../db/mongo/init:/docker-entrypoint-initdb.d:ro
+      - ../db/mongo/config/mongod.conf:/etc/mongo/mongod.conf:ro
+      - ./certs:/certs:ro
+      - ./mongo/iniciar_rs.sh:/usr/local/bin/iniciar_rs.sh:ro
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${MONGO_PUBLIC_PORT:-27017}:27017"
+    # El healthcheck también inicia el replica set la primera vez (rs.initiate).
+    healthcheck:
+      test: ["CMD", "bash", "/usr/local/bin/iniciar_rs.sh"]
+      interval: 10s
+      timeout: 20s
+      retries: 12
+      start_period: 40s
+    deploy:
+      resources:
+        limits: { memory: 1g }
+
+  backup:
+    <<: *limites
+    build: ./backup
+    image: medired-backup:1
+    container_name: medired-backup
+    depends_on:
+      postgres: { condition: service_healthy }
+      mongo: { condition: service_healthy }
+    environment:
+      PGHOST: postgres
+      PGDATABASE: medired
+      PGUSER: app_respaldo
+      PGPASSWORD: ${PG_APP_RESPALDO_PASSWORD:?}
+      PGSSLMODE: verify-full   # el certificado incluye el nombre 'postgres' en el SAN
+      PGSSLROOTCERT: /certs/ca.crt
+      MONGO_URI: mongodb://app_respaldo:${MONGO_APP_RESPALDO_PASSWORD:?}@mongo:27017/?authSource=medired&tls=true&tlsCAFile=/certs/ca.crt&directConnection=true
+      BACKUP_HORA: ${BACKUP_HORA:-03:00}
+      RETENCION_DIARIOS: ${RETENCION_DIARIOS:-7}
+      RETENCION_SEMANALES: ${RETENCION_SEMANALES:-4}
+      RCLONE_REMOTE: ${RCLONE_REMOTE:-}
+      RCLONE_CONFIG: /config/rclone.conf
+      TZ: America/Mexico_City
+    volumes:
+      - backups:/backups
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./backup/rclone:/config:ro
+    deploy:
+      resources:
+        limits: { memory: 512m }
+
+volumes:
+  pgdata:
+  mongodata:
+  backups:
