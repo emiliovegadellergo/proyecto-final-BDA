@@ -1,0 +1,26 @@
+# Secretos y entornos
+.env
+*.env
+!.env.example
+.streamlit/secrets.toml
+*.key
+*.pem
+certs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Respaldos y datos locales
+*.dump
+*.archive
+*.gz
+respaldos/
+
+# Sistema
+.DS_Store
+.idea/
+.vscode/
