@@ -16,8 +16,11 @@ CREATE INDEX ix_cita_medico_inicio   ON cita (id_medico, inicio);
 CREATE INDEX ix_cita_paciente_inicio ON cita (id_paciente, inicio);
 -- Reporte de citas por especialidad y periodo (RF-12)
 CREATE INDEX ix_cita_especialidad_inicio ON cita (id_especialidad, inicio);
--- Ingresos por periodo (v_ingresos_periodo, RF-12)
-CREATE INDEX ix_cobro_fecha          ON cobro (fecha);
+-- Ingresos por periodo (v_ingresos_periodo, RF-12). Índice de expresión
+-- sobre la fecha local (la misma expresión que agrupa la vista) para que
+-- "WHERE fecha BETWEEN ..." lo use; INCLUDE permite un index-only scan.
+CREATE INDEX ix_cobro_fecha ON cobro (((fecha AT TIME ZONE 'America/Mexico_City')::date))
+  INCLUDE (monto, metodo_pago);
 -- Búsqueda de pacientes por apellidos y nombre, sin importar mayúsculas,
 -- con LIKE 'prefijo%'  -> lower(apellidos) LIKE lower('gar') || '%'
 CREATE INDEX ix_paciente_apellidos_nombre
@@ -131,7 +134,9 @@ BEGIN
        AND v_fin::time     <= h.hora_fin
   ) THEN
     RAISE EXCEPTION 'RN-03: el médico % no atiende en el consultorio % el % de % a %',
-      NEW.id_medico, NEW.id_consultorio, to_char(v_ini, 'TMDay DD/MM/YYYY'),
+      NEW.id_medico, NEW.id_consultorio,
+      (ARRAY['lunes','martes','miércoles','jueves','viernes','sábado','domingo'])[extract(isodow FROM v_ini)::int]
+        || ' ' || to_char(v_ini, 'DD/MM/YYYY'),
       to_char(v_ini, 'HH24:MI'), to_char(v_fin, 'HH24:MI')
       USING ERRCODE = 'check_violation';
   END IF;

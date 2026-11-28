@@ -3,7 +3,7 @@
 -- Uso:  psql -X -q -At -d medired -f exportar_seed_json.sql > db/seed/seed_pg.json
 SET timezone TO 'America/Mexico_City';
 SELECT jsonb_pretty(jsonb_build_object(
-  'generado_por', 'db/postgres/04_seed.sql',
+  'generado_por', 'db/postgres/init/04_seed.sql',
   'zona_horaria', 'America/Mexico_City',
   'especialidades', (SELECT jsonb_agg(jsonb_build_object('id_especialidad', id_especialidad, 'nombre', nombre) ORDER BY id_especialidad) FROM especialidad),
   'hospitales', (SELECT jsonb_agg(jsonb_build_object('id_hospital', id_hospital, 'nombre', nombre, 'direccion', direccion, 'ciudad', ciudad) ORDER BY id_hospital) FROM hospital),

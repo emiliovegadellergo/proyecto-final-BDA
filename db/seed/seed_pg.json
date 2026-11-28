@@ -1912,7 +1912,7 @@
             "id_consultorio": 12
         }
     ],
-    "generado_por": "db/postgres/04_seed.sql",
+    "generado_por": "db/postgres/init/04_seed.sql",
     "zona_horaria": "America/Mexico_City",
     "resumen_citas": {
         "agendada": 90,

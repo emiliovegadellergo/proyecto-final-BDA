@@ -4,7 +4,7 @@
 --   22 horarios, 18 usuarios, 100 pacientes, 500 citas y sus cobros.
 --
 -- Los ids son fijos y se comparten con el seed de MongoDB
--- (db/seed/seed_pg.json se genera con herramientas/exportar_seed_json.sql).
+-- (db/seed/seed_pg.json se genera con db/postgres/herramientas/exportar_seed_json.sql).
 -- Ventana de citas: 2026-09-21 a 2026-12-31. Las anteriores al
 -- 2026-11-28 ya ocurrieron (atendida / no_asistio / cancelada).
 --

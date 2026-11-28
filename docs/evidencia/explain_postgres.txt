@@ -1,0 +1,286 @@
+SET
+SET
+Pager usage is off.
+################ FASE 1: SIN índices secundarios ################
+DROP INDEX
+ANALYZE
+--- Q1 Agenda del día de un médico (RF-05)
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual time=12.683..12.687 rows=16 loops=1)
+   Sort Key: c.inicio
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=3516
+   ->  Nested Loop (actual time=9.104..12.677 rows=16 loops=1)
+         Join Filter: (e.id_especialidad = c.id_especialidad)
+         Rows Removed by Join Filter: 48
+         Buffers: shared hit=3516
+         ->  Nested Loop (actual time=8.993..12.553 rows=16 loops=1)
+               Join Filter: (co.id_hospital = h.id_hospital)
+               Rows Removed by Join Filter: 32
+               Buffers: shared hit=3515
+               ->  Nested Loop (actual time=8.988..12.543 rows=16 loops=1)
+                     Join Filter: (co.id_consultorio = c.id_consultorio)
+                     Rows Removed by Join Filter: 144
+                     Buffers: shared hit=3514
+                     ->  Nested Loop (actual time=8.977..12.517 rows=16 loops=1)
+                           Buffers: shared hit=3513
+                           ->  Nested Loop (actual time=8.964..12.484 rows=16 loops=1)
+                                 Buffers: shared hit=3465
+                                 ->  Seq Scan on medico m (actual time=0.004..0.006 rows=1 loops=1)
+                                       Filter: (id_medico = 7)
+                                       Rows Removed by Filter: 14
+                                       Buffers: shared hit=1
+                                 ->  Seq Scan on cita c (actual time=8.957..12.472 rows=16 loops=1)
+                                       Filter: ((inicio >= '2024-06-10'::date) AND (inicio < '2024-06-11'::date) AND (id_medico = 7))
+                                       Rows Removed by Filter: 200484
+                                       Buffers: shared hit=3464
+                           ->  Index Scan using paciente_pkey on paciente p (actual time=0.002..0.002 rows=1 loops=16)
+                                 Index Cond: (id_paciente = c.id_paciente)
+                                 Buffers: shared hit=48
+                     ->  Materialize (actual time=0.000..0.001 rows=10 loops=16)
+                           Buffers: shared hit=1
+                           ->  Seq Scan on consultorio co (actual time=0.004..0.005 rows=10 loops=1)
+                                 Buffers: shared hit=1
+               ->  Materialize (actual time=0.000..0.000 rows=3 loops=16)
+                     Buffers: shared hit=1
+                     ->  Seq Scan on hospital h (actual time=0.003..0.003 rows=3 loops=1)
+                           Buffers: shared hit=1
+         ->  Materialize (actual time=0.000..0.000 rows=4 loops=16)
+               Buffers: shared hit=1
+               ->  Seq Scan on especialidad e (actual time=0.003..0.004 rows=4 loops=1)
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=186
+ Planning Time: 0.598 ms
+ Execution Time: 12.719 ms
+(47 rows)
+
+--- Q2 Historial de citas de un paciente (RF-08)
+                                    QUERY PLAN                                     
+-----------------------------------------------------------------------------------
+ Sort (actual time=9.735..9.737 rows=10 loops=1)
+   Sort Key: c.inicio DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=3465
+   ->  Nested Loop (actual time=0.218..9.726 rows=10 loops=1)
+         Join Filter: (m.id_medico = c.id_medico)
+         Rows Removed by Join Filter: 50
+         Buffers: shared hit=3465
+         ->  Seq Scan on cita c (actual time=0.212..9.699 rows=10 loops=1)
+               Filter: (id_paciente = 4321)
+               Rows Removed by Filter: 200490
+               Buffers: shared hit=3464
+         ->  Materialize (actual time=0.000..0.001 rows=6 loops=10)
+               Buffers: shared hit=1
+               ->  Seq Scan on medico m (actual time=0.002..0.003 rows=11 loops=1)
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.140 ms
+ Execution Time: 9.752 ms
+(20 rows)
+
+--- Q3 Ingresos de un mes (RF-12, v_ingresos_periodo)
+                                                                                             QUERY PLAN                                                                                              
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Subquery Scan on v_ingresos_periodo (actual time=36.379..36.865 rows=21 loops=1)
+   Buffers: shared hit=1336
+   ->  GroupAggregate (actual time=36.378..36.861 rows=21 loops=1)
+         Group Key: (((cb.fecha AT TIME ZONE 'America/Mexico_City'::text))::date)
+         Buffers: shared hit=1336
+         ->  Sort (actual time=36.327..36.501 rows=4032 loops=1)
+               Sort Key: (((cb.fecha AT TIME ZONE 'America/Mexico_City'::text))::date)
+               Sort Method: quicksort  Memory: 254kB
+               Buffers: shared hit=1336
+               ->  Seq Scan on cobro cb (actual time=19.280..36.032 rows=4032 loops=1)
+                     Filter: ((((fecha AT TIME ZONE 'America/Mexico_City'::text))::date >= '2024-03-01'::date) AND (((fecha AT TIME ZONE 'America/Mexico_City'::text))::date <= '2024-03-31'::date))
+                     Rows Removed by Filter: 156208
+                     Buffers: shared hit=1336
+ Planning:
+   Buffers: shared hit=53 read=2
+ Planning Time: 0.173 ms
+ Execution Time: 36.889 ms
+(17 rows)
+
+--- Q4 Búsqueda de paciente por apellidos y nombre (RF-02)
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Seq Scan on paciente (actual time=0.048..4.607 rows=1000 loops=1)
+   Filter: ((lower((apellidos)::text) ~~ 'gómez%'::text) AND (lower((nombre)::text) ~~ 'mar%'::text))
+   Rows Removed by Filter: 19100
+   Buffers: shared hit=264
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.065 ms
+ Execution Time: 4.650 ms
+(8 rows)
+
+--- Q5 Citas por especialidad en un trimestre (RF-12)
+                                                     QUERY PLAN                                                     
+--------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=13.164..13.166 rows=1 loops=1)
+   Group Key: e.nombre
+   Buffers: shared hit=3466
+   ->  Nested Loop (actual time=7.277..13.042 rows=2080 loops=1)
+         Buffers: shared hit=3466
+         ->  Index Scan using especialidad_nombre_uk on especialidad e (actual time=0.005..0.009 rows=1 loops=1)
+               Filter: (id_especialidad = 4)
+               Rows Removed by Filter: 7
+               Buffers: shared hit=2
+         ->  Seq Scan on cita c (actual time=7.269..12.841 rows=2080 loops=1)
+               Filter: ((inicio >= '2024-01-01'::date) AND (inicio < '2024-04-01'::date) AND (id_especialidad = 4))
+               Rows Removed by Filter: 198420
+               Buffers: shared hit=3464
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.117 ms
+ Execution Time: 13.186 ms
+(17 rows)
+
+################ FASE 2: CON índices (definidos en 02_objetos.sql) ################
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+VACUUM
+--- Q1 Agenda del día de un médico (RF-05)
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual time=0.167..0.171 rows=16 loops=1)
+   Sort Key: c.inicio
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=60 read=3
+   ->  Nested Loop (actual time=0.092..0.160 rows=16 loops=1)
+         Join Filter: (e.id_especialidad = c.id_especialidad)
+         Rows Removed by Join Filter: 48
+         Buffers: shared hit=60 read=3
+         ->  Nested Loop (actual time=0.075..0.126 rows=16 loops=1)
+               Join Filter: (co.id_hospital = h.id_hospital)
+               Rows Removed by Join Filter: 32
+               Buffers: shared hit=59 read=3
+               ->  Hash Join (actual time=0.069..0.112 rows=16 loops=1)
+                     Hash Cond: (c.id_consultorio = co.id_consultorio)
+                     Buffers: shared hit=58 read=3
+                     ->  Nested Loop (actual time=0.052..0.091 rows=16 loops=1)
+                           Buffers: shared hit=57 read=3
+                           ->  Nested Loop (actual time=0.045..0.061 rows=16 loops=1)
+                                 Buffers: shared hit=9 read=3
+                                 ->  Seq Scan on medico m (actual time=0.004..0.006 rows=1 loops=1)
+                                       Filter: (id_medico = 7)
+                                       Rows Removed by Filter: 14
+                                       Buffers: shared hit=1
+                                 ->  Bitmap Heap Scan on cita c (actual time=0.039..0.049 rows=16 loops=1)
+                                       Recheck Cond: ((id_medico = 7) AND (inicio >= '2024-06-10'::date) AND (inicio < '2024-06-11'::date))
+                                       Heap Blocks: exact=5
+                                       Buffers: shared hit=8 read=3
+                                       ->  Bitmap Index Scan on ix_cita_medico_inicio (actual time=0.034..0.034 rows=16 loops=1)
+                                             Index Cond: ((id_medico = 7) AND (inicio >= '2024-06-10'::date) AND (inicio < '2024-06-11'::date))
+                                             Buffers: shared hit=3 read=3
+                           ->  Index Scan using paciente_pkey on paciente p (actual time=0.001..0.001 rows=1 loops=16)
+                                 Index Cond: (id_paciente = c.id_paciente)
+                                 Buffers: shared hit=48
+                     ->  Hash (actual time=0.011..0.011 rows=12 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on consultorio co (actual time=0.005..0.006 rows=12 loops=1)
+                                 Buffers: shared hit=1
+               ->  Materialize (actual time=0.000..0.000 rows=3 loops=16)
+                     Buffers: shared hit=1
+                     ->  Seq Scan on hospital h (actual time=0.002..0.003 rows=3 loops=1)
+                           Buffers: shared hit=1
+         ->  Materialize (actual time=0.000..0.000 rows=4 loops=16)
+               Buffers: shared hit=1
+               ->  Seq Scan on especialidad e (actual time=0.002..0.002 rows=4 loops=1)
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=92 read=5
+ Planning Time: 0.978 ms
+ Execution Time: 0.225 ms
+(50 rows)
+
+--- Q2 Historial de citas de un paciente (RF-08)
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Sort (actual time=0.094..0.096 rows=10 loops=1)
+   Sort Key: c.inicio DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=13 read=1
+   ->  Hash Join (actual time=0.032..0.049 rows=10 loops=1)
+         Hash Cond: (c.id_medico = m.id_medico)
+         Buffers: shared hit=13 read=1
+         ->  Bitmap Heap Scan on cita c (actual time=0.017..0.031 rows=10 loops=1)
+               Recheck Cond: (id_paciente = 4321)
+               Heap Blocks: exact=10
+               Buffers: shared hit=12 read=1
+               ->  Bitmap Index Scan on ix_cita_paciente_inicio (actual time=0.013..0.013 rows=10 loops=1)
+                     Index Cond: (id_paciente = 4321)
+                     Buffers: shared hit=2 read=1
+         ->  Hash (actual time=0.009..0.010 rows=15 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on medico m (actual time=0.003..0.005 rows=15 loops=1)
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=7
+ Planning Time: 0.150 ms
+ Execution Time: 0.114 ms
+(23 rows)
+
+--- Q3 Ingresos de un mes (RF-12, v_ingresos_periodo)
+                                                                                            QUERY PLAN                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Subquery Scan on v_ingresos_periodo (actual time=0.130..2.268 rows=21 loops=1)
+   Buffers: shared hit=34 read=19
+   ->  GroupAggregate (actual time=0.130..2.263 rows=21 loops=1)
+         Group Key: ((cb.fecha AT TIME ZONE 'America/Mexico_City'::text))::date
+         Buffers: shared hit=34 read=19
+         ->  Index Scan using ix_cobro_fecha on cobro cb (actual time=0.021..1.716 rows=4032 loops=1)
+               Index Cond: ((((fecha AT TIME ZONE 'America/Mexico_City'::text))::date >= '2024-03-01'::date) AND (((fecha AT TIME ZONE 'America/Mexico_City'::text))::date <= '2024-03-31'::date))
+               Buffers: shared hit=34 read=19
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.124 ms
+ Execution Time: 2.289 ms
+(12 rows)
+
+--- Q4 Búsqueda de paciente por apellidos y nombre (RF-02)
+                                                                                                  QUERY PLAN                                                                                                   
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on paciente (actual time=0.164..1.218 rows=1000 loops=1)
+   Filter: ((lower((apellidos)::text) ~~ 'gómez%'::text) AND (lower((nombre)::text) ~~ 'mar%'::text))
+   Heap Blocks: exact=263
+   Buffers: shared hit=263 read=8
+   ->  Bitmap Index Scan on ix_paciente_apellidos_nombre (actual time=0.128..0.128 rows=1000 loops=1)
+         Index Cond: ((lower((apellidos)::text) ~>=~ 'gómez'::text) AND (lower((apellidos)::text) ~<~ 'góme{'::text) AND (lower((nombre)::text) ~>=~ 'mar'::text) AND (lower((nombre)::text) ~<~ 'mas'::text))
+         Buffers: shared read=8
+ Planning:
+   Buffers: shared hit=39
+ Planning Time: 0.150 ms
+ Execution Time: 1.269 ms
+(11 rows)
+
+--- Q5 Citas por especialidad en un trimestre (RF-12)
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ HashAggregate (actual time=0.807..0.808 rows=1 loops=1)
+   Group Key: e.nombre
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=2 read=10
+   ->  Nested Loop (actual time=0.035..0.497 rows=2080 loops=1)
+         Buffers: shared hit=2 read=10
+         ->  Seq Scan on especialidad e (actual time=0.004..0.006 rows=1 loops=1)
+               Filter: (id_especialidad = 4)
+               Rows Removed by Filter: 7
+               Buffers: shared hit=1
+         ->  Index Only Scan using ix_cita_especialidad_inicio on cita c (actual time=0.029..0.272 rows=2080 loops=1)
+               Index Cond: ((id_especialidad = 4) AND (inicio >= '2024-01-01'::date) AND (inicio < '2024-04-01'::date))
+               Heap Fetches: 0
+               Buffers: shared hit=1 read=10
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.119 ms
+ Execution Time: 0.829 ms
+(18 rows)
+
