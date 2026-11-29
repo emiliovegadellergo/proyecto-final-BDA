@@ -17,6 +17,8 @@ app/
     repositorios/mongo.py     ExpedienteRepoMongo, ConsultaRepoMongo, RedRepoMongo, ReferenciaRepoMongo, AuditoriaRepoMongo
     servicios/              AgendaService, ConsultaService, CobroService, ReferenciaService, RedService,
                             RespaldoService, ReporteService, CatalogoService, PacienteService, SeguridadService
+    ui/tema.py              identidad visual: paleta, tipografía y colores por estado de cita
+    ui/calendario.py        agenda en calendario (día / semana / mes / lista) con streamlit-calendar
     ui/paginas/             recepcion.py, medico.py, admin.py, comunes.py
   tests/                    pruebas de integración contra las bases reales (docker compose)
 ```
@@ -36,6 +38,19 @@ streamlit run app/streamlit_app.py
 
 Usuarios de demostración (contraseña `MEDIRED_DEMO_PASSWORD` del `.env`, por omisión `MediRed2026!`):
 `admin`, `recepcion1`, `recepcion2`, `dr.lopez` (Cardiología) y `dr.<primer apellido>` para los 15 médicos.
+
+## Interfaz
+
+- **Agenda en calendario.** Recepción («Agenda») y médicos («Mi agenda») ven las citas en vista de
+  día, semana, mes o lista. La navegación pide a PostgreSQL solo el rango visible. Al hacer clic en
+  una cita se abre su ficha con las acciones (confirmar, cancelar, no asistió, reprogramar, atender).
+- **Colores por estado**, iguales en calendario, leyenda y fichas: agendada (contorno azul),
+  confirmada (azul lleno), atendida (verde gris), no asistió (ámbar rayado), cancelada (rojo tachado).
+- **Agendar cita** muestra junto al formulario el día del médico, con su horario de atención
+  sombreado. Administración ve el horario semanal de cada médico en «Catálogos → Horarios».
+- Cada página indica con una etiqueta qué base interviene (PostgreSQL, MongoDB o ambas).
+- El componente de calendario (FullCalendar) se carga desde el paquete `streamlit-calendar`; la
+  tipografía (Atkinson Hyperlegible Next) desde Google Fonts, con fuentes del sistema de respaldo.
 
 ## Pruebas
 

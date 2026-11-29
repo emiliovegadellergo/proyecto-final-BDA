@@ -14,12 +14,13 @@ from ..modelos import Sesion
 T = TypeVar("T")
 
 ETIQUETA_ESTADO = {
-    "agendada": "🗓️ agendada",
-    "confirmada": "✅ confirmada",
-    "atendida": "🩺 atendida",
-    "cancelada": "✖️ cancelada",
-    "no_asistio": "🚫 no asistió",
+    "agendada": "Agendada",
+    "confirmada": "Confirmada",
+    "atendida": "Atendida",
+    "cancelada": "Cancelada",
+    "no_asistio": "No asistió",
 }
+MOTORES = {"pg": "PostgreSQL", "mongo": "MongoDB", "ambas": "PostgreSQL + MongoDB"}
 
 
 @st.cache_resource(show_spinner=False)
@@ -40,12 +41,12 @@ def servicio(clase: type[T]) -> T:
 
 
 def mostrar_error(e: MediRedError) -> None:
-    icono = "🔒" if isinstance(e, PermisoDenegado) else "⚠️"
+    icono = ":material/lock:" if isinstance(e, PermisoDenegado) else ":material/error:"
     texto = f"**{e.titulo}.** {e.mensaje}"
     if isinstance(e, (SimulacionFalla,)):
-        st.warning(texto, icon="🧪")
+        st.warning(texto, icon=":material/science:")
     elif isinstance(e, (HorarioOcupado, ConflictoVersion)):
-        st.warning(texto, icon="⏱️")
+        st.warning(texto, icon=":material/schedule:")
     else:
         st.error(texto, icon=icono)
     if e.detalle and e.detalle != e.mensaje:
@@ -95,10 +96,18 @@ def tabla(filas: list[dict], columnas: dict[str, str] | None = None, **kw: Any) 
     st.dataframe(df, hide_index=True, use_container_width=True, **kw)
 
 
-def encabezado(titulo: str, ayuda: str | None = None) -> None:
-    st.title(titulo)
+def encabezado(titulo: str, ayuda: str | None = None, motor: str | None = None) -> None:
+    """Título de la página y, debajo, la nota de qué hace la base de datos en esta pantalla.
+
+    motor: "pg", "mongo" o "ambas" para marcar qué base interviene.
+    """
+    from html import escape
+
+    st.markdown(f'<h1 class="mr-titulo">{escape(titulo)}</h1>', unsafe_allow_html=True)
     if ayuda:
-        st.caption(ayuda)
+        marca = (f'<span class="mr-motor {motor}">{MOTORES[motor]}</span>' if motor in MOTORES else "")
+        st.markdown(f'<div class="mr-nota">{marca}<span>{escape(ayuda)}</span></div>',
+                    unsafe_allow_html=True)
 
 
 def modo_demo() -> bool:
