@@ -3,15 +3,14 @@ from __future__ import annotations
 
 from datetime import date, time, timedelta
 
-import altair as alt
 import pandas as pd
 import streamlit as st
 
 from ...modelos import ROLES, Medico
 from ...servicios import CatalogoService, ReporteService, RespaldoService, UsuarioService
-from .. import tema
 from ..calendario import horario_semanal
 from ..comun import encabezado, intentar, servicio, tabla
+from ..graficas import barras
 
 DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 
@@ -152,16 +151,9 @@ def pagina_reportes() -> None:
         m1.metric("Total del periodo", f"${df['total'].sum():,.2f}")
         m2.metric("Cobros", int(df["num_cobros"].sum()))
         df["fecha"] = pd.to_datetime(df["fecha"])
-        st.altair_chart(
-            alt.Chart(df).mark_bar(color=tema.AZUL, cornerRadiusTopLeft=2, cornerRadiusTopRight=2).encode(
-                x=alt.X("yearmonthdate(fecha):O", title=None,
-                        axis=alt.Axis(labelExpr="timeFormat(datum.value, '%d/%m')", labelAngle=0)),
-                y=alt.Y("total:Q", title="MXN", axis=alt.Axis(format="$,.0f")),
-                tooltip=[alt.Tooltip("fecha:T", title="Día", format="%d/%m/%Y"),
-                         alt.Tooltip("total:Q", title="Total", format="$,.2f"),
-                         alt.Tooltip("num_cobros:Q", title="Cobros")],
-            ).properties(height=280),
-            use_container_width=True)
+        barras(df["fecha"].dt.strftime("%d/%m").tolist(), df["total"].tolist(),
+               [f"{f:%d/%m/%Y}: ${t:,.2f} ({int(n)} cobros)"
+                for f, t, n in zip(df["fecha"], df["total"], df["num_cobros"])])
     else:
         st.info("Sin cobros en el periodo.")
     st.subheader("Citas por especialidad")
