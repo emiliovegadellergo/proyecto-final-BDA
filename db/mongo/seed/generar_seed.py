@@ -18,8 +18,11 @@ El contenido clínico (notas, diagnósticos, signos, red, referencias) se
 genera de forma determinista (semilla fija), así que correrlo dos veces
 produce exactamente el mismo 03_seed.js.
 
+Salida: db/mongo/init/03_seed.js (cargador) + 03_seed.json.gz (documentos).
+
 Uso:  python3 db/mongo/seed/generar_seed.py [ruta_json]
 """
+import gzip
 import json
 import random
 import sys
@@ -29,6 +32,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[3]
 AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parent / "init" / "03_seed.js"
+DATOS_GZ = AQUI.parent / "init" / "03_seed.json.gz"
 DIAS = ["Lun", "Mar", "Mie", "Jue", "Vie", "Sab", "Dom"]  # dia_semana 1..7 (ISO)
 
 rng = random.Random(20261128)
@@ -124,6 +128,39 @@ CLINICA = {
                ("Insulina glargina", "10 UI", "cada 24 h", "30 días")],
         "extra": lambda: {"hba1c_pct": round(rng.uniform(5.4, 10.5), 1), "tsh_mui_l": round(rng.uniform(0.4, 9.0), 2),
                           "glucosa_ayuno_mg_dl": rng.randint(80, 240)},
+    },
+    "Gastroenterología": {
+        "dx": [("K21.9", "Enfermedad por reflujo gastroesofágico"), ("K58.9", "Síndrome de intestino irritable"),
+               ("K76.0", "Hígado graso no alcohólico"), ("K25.9", "Úlcera gástrica no especificada")],
+        "rx": [("Omeprazol", "40 mg", "cada 24 h", "30 días"), ("Trimebutina", "200 mg", "cada 8 h", "14 días"),
+               ("Sucralfato", "1 g", "cada 6 h", "14 días")],
+        "extra": lambda: {"bristol": rng.randint(1, 7), "endoscopia_previa": rng.choice([True, False]),
+                          "h_pylori": rng.choice(["positivo", "negativo", "no realizado"])},
+    },
+    "Neumología": {
+        "dx": [("J45.9", "Asma no especificada"), ("J44.9", "Enfermedad pulmonar obstructiva crónica"),
+               ("G47.3", "Apnea del sueño"), ("J30.4", "Rinitis alérgica")],
+        "rx": [("Salbutamol inhalado", "100 mcg", "2 disparos cada 6 h", "PRN"),
+               ("Budesonida/formoterol", "160/4.5 mcg", "cada 12 h", "90 días"), ("Montelukast", "10 mg", "cada 24 h", "30 días")],
+        "extra": lambda: {"fev1_pct": rng.randint(45, 100), "spo2_reposo": rng.randint(88, 99),
+                          "indice_tabaquico": rng.choice([0, 0, 5, 12, 25])},
+    },
+    "Oftalmología": {
+        "dx": [("H52.1", "Miopía"), ("H40.1", "Glaucoma primario de ángulo abierto"), ("H25.9", "Catarata senil"),
+               ("E11.3", "Diabetes mellitus tipo 2 con complicaciones oftálmicas")],
+        "rx": [("Timolol gotas", "0.5 %", "cada 12 h", "90 días"), ("Lágrimas artificiales", "1 gota", "cada 6 h", "30 días"),
+               ("Tobramicina gotas", "0.3 %", "cada 6 h", "7 días")],
+        "extra": lambda: {"agudeza_od": rng.choice(["20/20", "20/30", "20/40", "20/80"]),
+                          "agudeza_oi": rng.choice(["20/20", "20/25", "20/50", "20/100"]),
+                          "pio_mmhg": rng.randint(10, 28)},
+    },
+    "Psiquiatría": {
+        "dx": [("F32.9", "Episodio depresivo no especificado"), ("F41.1", "Trastorno de ansiedad generalizada"),
+               ("F51.0", "Insomnio no orgánico"), ("F90.0", "Trastorno por déficit de atención")],
+        "rx": [("Sertralina", "50 mg", "cada 24 h", "90 días"), ("Escitalopram", "10 mg", "cada 24 h", "90 días"),
+               ("Clonazepam", "0.5 mg", "cada 24 h", "14 días")],
+        "extra": lambda: {"phq9": rng.randint(3, 24), "gad7": rng.randint(2, 20),
+                          "riesgo_suicida": rng.choice(["bajo", "bajo", "bajo", "moderado"])},
     },
 }
 GENERICO = CLINICA["Medicina General"]
@@ -223,15 +260,53 @@ def construir(pg: dict) -> dict:
             return
         red[a]["conexiones"].append({"medico_id": b, "tipo": tipo, "desde": fecha(T0 - timedelta(days=dias_atras))})
 
-    # Red en capas para que $graphLookup tenga varios niveles:
-    #   generales -> colegas cercanos -> especialistas -> subespecialistas
-    for i, a in enumerate(ids):
-        for b in (ids[(i + 1) % len(ids)], ids[(i + 3) % len(ids)]):   # anillo + salto: grafo conexo
-            d = rng.randint(30, 700)
-            conectar(a, b, "colega", d)
-            conectar(b, a, "colega", d)                                    # colega es simétrico
-        for b in rng.sample(ids, 2):                                       # referencias habituales (dirigidas)
-            conectar(a, b, "refiere_a", rng.randint(30, 700))
+    def colegas(a, b):                                                     # colega es simétrico
+        d = rng.randint(30, 700)
+        conectar(a, b, "colega", d)
+        conectar(b, a, "colega", d)
+
+    # Red realista con varios niveles para $graphLookup:
+    #   colegas   = misma especialidad, o un colega del mismo hospital
+    #   refiere_a = médico general/pediatra -> especialistas, y entre
+    #               especialidades afines (cardiología -> endocrinología...)
+    por_esp = {}
+    for i in ids:
+        for e in red[i]["especialidades"]:
+            por_esp.setdefault(e, []).append(i)
+    hospitales = {i: {u["hospital_id"] for u in red[i]["ubicaciones"]} for i in ids}
+    for e, ms in por_esp.items():
+        for x in ms:
+            for y in ms:
+                if x < y:
+                    colegas(x, y)
+    for a in ids:
+        vecinos = [b for b in ids if b != a and hospitales[a] & hospitales[b]
+                   and not set(red[a]["especialidades"]) & set(red[b]["especialidades"])]
+        for b in rng.sample(vecinos, min(1, len(vecinos))):
+            colegas(a, b)
+    AFINES = {
+        "Medicina General": ["Cardiología", "Endocrinología", "Gastroenterología", "Traumatología y Ortopedia",
+                             "Ginecología y Obstetricia", "Dermatología", "Psiquiatría"],
+        "Pediatría": ["Neumología", "Dermatología", "Oftalmología"],
+        "Cardiología": ["Endocrinología", "Neumología"],
+        "Endocrinología": ["Oftalmología", "Cardiología"],
+        "Neurología": ["Psiquiatría", "Oftalmología"],
+        "Dermatología": ["Endocrinología"],
+        "Ginecología y Obstetricia": ["Endocrinología", "Pediatría"],
+        "Traumatología y Ortopedia": ["Neurología"],
+        "Gastroenterología": ["Endocrinología"],
+        "Neumología": ["Cardiología"],
+        "Oftalmología": ["Neurología"],
+        "Psiquiatría": ["Neurología"],
+    }
+    for a in ids:
+        for e in red[a]["especialidades"][:1]:
+            destinos = AFINES.get(e, [])
+            if e == "Medicina General":                                    # cada general refiere a 4 especialidades
+                destinos = rng.sample(destinos, 4)
+            for d in destinos:
+                if por_esp.get(d):
+                    conectar(a, rng.choice(por_esp[d]), "refiere_a", rng.randint(30, 700))
     if 12 in red and 7 in red:                                             # ejemplo del documento de diseño
         conectar(12, 7, "refiere_a", 300)
 
@@ -296,7 +371,7 @@ def construir(pg: dict) -> dict:
         consultas.append(doc)
 
     # RN-11: algunas notas corregidas -> la original queda "reemplazada"
-    for orig in rng.sample(consultas, min(5, len(consultas))):
+    for orig in rng.sample(consultas, min(20, len(consultas))):
         nueva = json.loads(json.dumps(orig))
         nueva["_id"] = oid(2)
         nueva["nota"]["plan"] += " (Corrección: se ajusta la dosis indicada.)"
@@ -309,7 +384,7 @@ def construir(pg: dict) -> dict:
     # ---- referencias -----------------------------------------------------
     referencias = []
     vistos = set()
-    for c in rng.sample(citas, min(24, len(citas))):
+    for c in rng.sample(citas, min(160, len(citas))):
         de = c["id_medico"]
         candidatos = [x["medico_id"] for x in red[de]["conexiones"]]
         if not candidatos:
@@ -338,7 +413,7 @@ def construir(pg: dict) -> dict:
 
     # ---- auditoria (eventos de ejemplo coherentes con lo anterior) -------
     auditoria = []
-    for c in consultas[:60]:
+    for c in sorted(consultas, key=lambda x: x["creada_en"]["$date"])[-300:]:   # las más recientes
         auditoria.append({"_id": oid(4), "ts": c["creada_en"], "usuario": usuario[c["medico_id"]], "rol": "medico",
                           "accion": "crear", "coleccion": "consultas", "documento_id": c["_id"],
                           "paciente_id": c["paciente_id"], "detalle": {"cita_id": c["cita_id"], "origen": "seed"}})
@@ -362,19 +437,31 @@ PLANTILLA = """// ==============================================================
 // Ids compartidos con PostgreSQL: paciente_id, medico_id, cita_id, hospital_id.
 // Conteos: {conteos}
 //
+// Los documentos viven en 03_seed.json.gz (Extended JSON comprimido, junto a
+// este archivo) porque son ~20 000 consultas. El entrypoint de Docker ignora
+// el .gz y solo ejecuta este .js.
+//
 // Vacía y vuelve a cargar las 5 colecciones de "medired". Corre igual en
-// /docker-entrypoint-initdb.d o con mongosh contra el replica set.
+// /docker-entrypoint-initdb.d o con mongosh contra el replica set:
+//   mongosh "<uri>" db/mongo/init/03_seed.js
 // =====================================================================
 
+const fs = require("fs");
+const zlib = require("zlib");
+const carpeta = (typeof __dirname !== "undefined") ? __dirname : "/docker-entrypoint-initdb.d";
 const medired = db.getSiblingDB("medired");
-const DATOS = EJSON.parse({datos}, {{ relaxed: false }});  // enteros -> int32, $date -> Date, $oid -> ObjectId
+const texto = zlib.gunzipSync(fs.readFileSync(carpeta + "/03_seed.json.gz")).toString("utf8");
+const DATOS = EJSON.parse(texto, {{ relaxed: false }});  // enteros -> int32, $date -> Date, $oid -> ObjectId
 
 for (const coleccion of ["auditoria", "referencias", "consultas", "expedientes", "medicos_red"]) {{
   medired.getCollection(coleccion).deleteMany({{}});
 }}
 for (const coleccion of ["medicos_red", "expedientes", "consultas", "referencias", "auditoria"]) {{
-  const r = medired.getCollection(coleccion).insertMany(DATOS[coleccion], {{ ordered: true }});
-  print(`  + ${{coleccion}}: ${{Object.keys(r.insertedIds).length}} documentos`);
+  const docs = DATOS[coleccion];
+  for (let i = 0; i < docs.length; i += 5000) {{
+    medired.getCollection(coleccion).insertMany(docs.slice(i, i + 5000), {{ ordered: true }});
+  }}
+  print(`  + ${{coleccion}}: ${{medired.getCollection(coleccion).countDocuments()}} documentos`);
 }}
 print("MediRed · seed cargado{aviso}");
 """
@@ -394,10 +481,12 @@ def main():
     datos = construir(pg)
     conteos = ", ".join(f"{k}={len(v)}" for k, v in datos.items())
     aviso = " (datos PROVISIONALES: regenerar cuando exista db/seed/seed_pg.json)" if "PROVISIONAL" in fuente else ""
-    js = PLANTILLA.format(fuente=fuente, conteos=conteos, aviso=aviso,
-                          datos=json.dumps(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), ensure_ascii=False))
-    SALIDA.write_text(js, encoding="utf-8")
-    print(f"{SALIDA.relative_to(RAIZ)} <- {fuente}: {conteos}")
+    SALIDA.write_text(PLANTILLA.format(fuente=fuente, conteos=conteos, aviso=aviso), encoding="utf-8")
+    # gzip sin nombre ni fecha en el encabezado: misma entrada -> mismo archivo
+    crudo = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    with open(DATOS_GZ, "wb") as f, gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0, compresslevel=9) as gz:
+        gz.write(crudo)
+    print(f"{SALIDA.relative_to(RAIZ)} + {DATOS_GZ.name} ({DATOS_GZ.stat().st_size // 1024} KB) <- {fuente}: {conteos}")
 
 
 if __name__ == "__main__":

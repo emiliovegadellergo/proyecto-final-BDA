@@ -10,8 +10,8 @@ Diccionario de datos: [`docs/mongo/diccionario_datos_mongo.md`](../../docs/mongo
 | --- | --- |
 | `init/01_colecciones.js` | 5 colecciones con `$jsonSchema`, 16 índices y la vista `reporte_diagnosticos` |
 | `init/02_seguridad.js` | Roles `rol_recepcion`, `rol_medico`, `rol_admin` por colección y usuarios `app_*` |
-| `init/03_seed.js` | Datos de prueba con los mismos ids que PostgreSQL (generado, no editar) |
-| `seed/generar_seed.py` | Genera `03_seed.js` desde `db/seed/seed_pg.json` (exportado del seed de PostgreSQL) |
+| `init/03_seed.js` + `init/03_seed.json.gz` | Datos de prueba con los mismos ids que PostgreSQL (generados, no editar): 25 médicos en la red, 3 000 expedientes, ~19 900 consultas, 160 referencias. El .js lee los documentos del .gz que está a su lado |
+| `seed/generar_seed.py` | Genera `03_seed.js` y `03_seed.json.gz` desde `db/seed/seed_pg.json` (exportado del seed de PostgreSQL) |
 | `04_consultas.js` | 11 consultas de negocio: red con `$graphLookup`, especialistas, expediente con permiso, diagnósticos, bitácora |
 | `demos/05_transacciones.js` | Transacción consulta + expediente + auditoría; un error a la mitad revierte todo |
 | `demos/06_concurrencia.js` | Control optimista con `version`, corrección concurrente de notas, `WriteConflict`, doble aceptación |
