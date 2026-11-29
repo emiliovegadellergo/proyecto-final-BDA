@@ -15,7 +15,7 @@ Todos con `restart: always`, límite de memoria y rotación de logs.
 
 ```bash
 cd infra
-cp .env.example .env              # cambia TODAS las contraseñas (mínimo 12 caracteres)
+cp .env.example .env              # cambia TODAS las contraseñas (mínimo 12 caracteres, solo letras y números: `openssl rand -hex 16`)
 ./certs/gen_certs.sh              # CA propia + certificado + keyFile (no se suben al repo)
 docker compose up -d --build
 docker compose ps                 # postgres y mongo deben quedar "healthy"
