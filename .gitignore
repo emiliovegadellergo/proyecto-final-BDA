@@ -33,3 +33,6 @@ infra/backup/rclone/rclone.conf
 db/mongo/config/secrets/
 keyfile
 backups/
+
+# Datos del seed de MongoDB (generados, sí se versionan)
+!db/mongo/init/03_seed.json.gz
