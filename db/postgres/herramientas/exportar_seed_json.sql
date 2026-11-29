@@ -1,8 +1,10 @@
 -- Exporta los datos maestros del seed de PostgreSQL como JSON para que el
--- seed de MongoDB (db/mongo/03_seed.js) use exactamente los mismos ids.
+-- seed de MongoDB (db/mongo/init/03_seed.*) use exactamente los mismos ids.
+-- Córrelo sobre una base recién sembrada (sin citas agregadas por la app).
+-- Sale en una sola línea (~5 MB); el generador de MongoDB lo lee igual.
 -- Uso:  psql -X -q -At -d medired -f exportar_seed_json.sql > db/seed/seed_pg.json
 SET timezone TO 'America/Mexico_City';
-SELECT jsonb_pretty(jsonb_build_object(
+SELECT jsonb_build_object(
   'generado_por', 'db/postgres/init/04_seed.sql',
   'zona_horaria', 'America/Mexico_City',
   'especialidades', (SELECT jsonb_agg(jsonb_build_object('id_especialidad', id_especialidad, 'nombre', nombre) ORDER BY id_especialidad) FROM especialidad),
@@ -27,4 +29,4 @@ SELECT jsonb_pretty(jsonb_build_object(
         'inicio', to_char(inicio, 'YYYY-MM-DD"T"HH24:MI:SSOF":00"'), 'fin', to_char(fin, 'YYYY-MM-DD"T"HH24:MI:SSOF":00"'),
         'motivo', motivo) ORDER BY id_cita) FROM cita WHERE estado = 'atendida'),
   'resumen_citas', (SELECT jsonb_object_agg(estado, n) FROM (SELECT estado::text, count(*) n FROM cita GROUP BY 1) s)
-));
+)::text;

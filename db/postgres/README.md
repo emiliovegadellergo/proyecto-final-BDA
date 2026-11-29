@@ -9,7 +9,7 @@ Rol: experto en base de datos relacional. Esta carpeta contiene la creación de 
 | `init/01_schema.sql` | Extensiones, tipos y tablas con llaves, CHECK y restricciones de exclusión |
 | `init/02_objetos.sql` | Índices, triggers de reglas de negocio, vistas, `sp_registrar_cobro`, `fn_huecos_libres` |
 | `init/03_seguridad.sql` | Roles, usuarios de base, privilegios por tabla y columna, token de sesión firmado y RLS |
-| `init/04_seed.sql` | Datos de prueba deterministas (ids compartidos con MongoDB) |
+| `init/04_seed.sql` | Datos de prueba deterministas (ids compartidos con MongoDB): 25 médicos, 3 000 pacientes y ~27 000 citas de junio 2026 a febrero 2027 |
 | `config/postgresql.conf`, `config/pg_hba.conf` | SSL, autenticación scram-sha-256 y reglas de acceso remoto |
 | `config/generar_certificados.sh` | CA propia y certificado del servidor |
 | `respaldo/respaldo_pg.sh`, `respaldo/restaurar_pg.sh` | pg_dump / pg_restore con bitácora, sha256, retención y copia remota |
@@ -29,6 +29,28 @@ PG_APP_RESPALDO_PASSWORD  PG_APP_LOGIN_PASSWORD   MEDIRED_DEMO_PASSWORD (opciona
 ```
 
 A mano, con un superusuario: `createdb medired` y luego `psql -d medired -f init/0N_*.sql` en orden.
+
+### Datos de prueba
+
+`04_seed.sql` siembra en ~13 s una clínica con agendas realistas:
+
+| | |
+|---|---|
+| Catálogos | 12 especialidades, 3 hospitales, 12 consultorios, 25 médicos con horarios semanales |
+| Pacientes | 3 000 (de 2 a 86 años). Cada uno tiene médico de cabecera o pediatra, y especialistas según edad y sexo |
+| Citas | 27 056 entre el 2026-06-01 y el 2027-02-27, en bloques de 30 min de los horarios reales, sin festivos ni la semana de vacaciones de cada médico |
+| Ocupación | ~85 % antes del corte (2026-11-30). Después: 80 % la primera semana, 65 %, 45 %, 22 % y 8 % desde la octava |
+| Estados | 19 884 atendidas, 1 627 no asistió, 1 787 canceladas, 1 338 confirmadas, 2 420 agendadas |
+| Cobros | 19 657; quedan ~230 atendidas sin cobrar (sobre todo de los últimos días) para la demo de cobro |
+
+Un médico general ve ~48 pacientes por semana y cada paciente vuelve de 3 a 6 veces en el periodo, porque el médico recorre su panel en orden. Nunca hay dos citas del mismo médico o del mismo paciente a la misma hora (RN-01, RN-02).
+
+Si cambia el seed, regenera el de MongoDB con los mismos ids:
+
+```bash
+psql -X -q -At -d medired -f herramientas/exportar_seed_json.sql > ../seed/seed_pg.json   # base recién sembrada
+python3 ../mongo/seed/generar_seed.py
+```
 
 Usuarios de la app para la demo (contraseña `MEDIRED_DEMO_PASSWORD`, por omisión `MediRed2026!`): `admin`, `recepcion1`, `recepcion2` y un médico por apellido (`dr.lopez` es la médica 12, cardióloga).
 
@@ -87,7 +109,7 @@ Comprobación: `pruebas/demo_concurrencia.sh` produce
 - **Sesión firmada para RLS**: `fn_autenticar` devuelve un token `id:rol:expira:HMAC-SHA256` (12 h). La app llama `fn_abrir_sesion(token)` en cada conexión. Las políticas usan `fn_medico_actual()`, que revalida la firma con una llave que la app no puede leer y comprueba que el usuario de base pertenezca al rol del token. Un `set_config` manual no da acceso (probado: 0 filas).
 - **RLS**: el médico solo ve sus citas y los pacientes con quienes tiene cita; recepción y administración ven todo; `app_respaldo` tiene `BYPASSRLS` para que `pg_dump` sea completo.
 
-Escena del video (probado): recepción intenta `INSERT` directo en `cobro` → `permission denied`; recepción consulta `v_ingresos_periodo` → `permission denied`; el administrador sí; la médica 12 ve 32 de 500 citas.
+Escena del video (probado): recepción intenta `INSERT` directo en `cobro` → `permission denied`; recepción consulta `v_ingresos_periodo` → `permission denied`; el administrador sí; la médica 12 ve 719 de 27 056 citas.
 
 ## Conexión remota
 

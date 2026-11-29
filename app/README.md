@@ -37,7 +37,7 @@ streamlit run app/streamlit_app.py
 ```
 
 Usuarios de demostración (contraseña `MEDIRED_DEMO_PASSWORD` del `.env`, por omisión `MediRed2026!`):
-`admin`, `recepcion1`, `recepcion2`, `dr.lopez` (Cardiología) y `dr.<primer apellido>` para los 15 médicos.
+`admin`, `recepcion1`, `recepcion2`, `dr.lopez` (Cardiología) y `dr.<primer apellido>` para los 25 médicos.
 
 ## Interfaz
 

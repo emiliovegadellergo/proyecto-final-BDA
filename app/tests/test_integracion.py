@@ -137,12 +137,25 @@ def cita_hoy(fabrica, login):
     hoy = date.today()
     cat = CatalogoService(fabrica, admin)
     ya = [h for h in cat.horarios(LOPEZ, hoy.isoweekday())]
-    id_h = None if ya else cat.crear_horario(LOPEZ, CONSULTORIO_LOPEZ, hoy.isoweekday(), time(0, 0), time(23, 59))
     agenda = AgendaService(fabrica, recep)
+    if not ya:
+        id_h, consultorio = cat.crear_horario(LOPEZ, CONSULTORIO_LOPEZ, hoy.isoweekday(), time(0, 0), time(23, 59)), \
+            CONSULTORIO_LOPEZ
+    else:
+        # El seed llena la agenda de los próximos días: si hoy quedan menos de 3
+        # huecos, se abre un bloque nocturno temporal en el consultorio 2.
+        consultorio = ya[0]["id_consultorio"]
+        id_h = None
+        if len(agenda.huecos_libres(LOPEZ, consultorio, hoy)) < 3:
+            try:
+                id_h = cat.crear_horario(LOPEZ, CONSULTORIO_LOPEZ, hoy.isoweekday(), time(20, 30), time(23, 59))
+                consultorio = CONSULTORIO_LOPEZ
+            except Exception:  # noqa: BLE001 - quedó de una corrida anterior
+                consultorio = CONSULTORIO_LOPEZ
     cardio = id_especialidad(fabrica, recep, "Cardiología")
     citas = []
     for paciente in (50, 51, 52):
-        huecos = agenda.huecos_libres(LOPEZ, ya[0]["id_consultorio"] if ya else CONSULTORIO_LOPEZ, hoy, paciente)
+        huecos = agenda.huecos_libres(LOPEZ, consultorio, hoy, paciente)
         if not huecos:
             pytest.skip("No quedan huecos hoy para la prueba")
         citas.append(agenda.agendar(paciente, LOPEZ, huecos[0].id_consultorio, cardio, huecos[0].inicio))
