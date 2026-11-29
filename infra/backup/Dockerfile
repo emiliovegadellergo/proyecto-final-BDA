@@ -8,6 +8,10 @@ FROM postgres:16
 COPY --from=mongo /usr/bin/mongodump /usr/bin/mongorestore /usr/local/bin/
 COPY --from=rclone /usr/local/bin/rclone /usr/local/bin/rclone
 COPY backup.sh worker.sh /usr/local/bin/
+# rclone necesita los certificados raíz para hablar con Google Drive por HTTPS;
+# la imagen de postgres no los trae.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 RUN chmod +x /usr/local/bin/*.sh && mkdir -p /backups && chown postgres:postgres /backups
 
 USER postgres
