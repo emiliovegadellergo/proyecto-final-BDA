@@ -242,6 +242,25 @@ def test_red_y_referencia(fabrica, login, cita_hoy):
     assert any(r["_id"] == rid for r in ReferenciaService(fabrica, login("recepcion1")).aceptadas_por_agendar())
 
 
+def test_red_como_grafo(fabrica, login):
+    svc = RedService(fabrica, login("dr.lopez"))
+    g = svc.mi_grafo(niveles=2)
+    nodos = {m["_id"]: m for m in g["nodos"]}
+    assert nodos[LOPEZ]["nivel"] == 0 and g["nodos"][0]["_id"] == LOPEZ
+    # Mismos médicos y niveles que la consulta en tabla
+    assert {m["_id"]: m["nivel"] for m in svc.mi_red(niveles=2)} == {i: m["nivel"] for i, m in nodos.items() if i != LOPEZ}
+    # Toda arista une dos nodos del grafo y "colega" aparece una sola vez por par
+    assert g["aristas"] and all(a["de"] in nodos and a["a"] in nodos for a in g["aristas"])
+    colegas = [(a["de"], a["a"]) for a in g["aristas"] if a["tipo"] == "colega"]
+    assert len(colegas) == len({tuple(sorted(p)) for p in colegas})
+    # Cada médico de nivel n tiene un vecino de nivel n-1
+    for m in g["nodos"][1:]:
+        vecinos = {a["a"] if a["de"] == m["_id"] else a["de"] for a in g["aristas"] if m["_id"] in (a["de"], a["a"])}
+        assert any(nodos[v]["nivel"] == m["nivel"] - 1 for v in vecinos)
+    with pytest.raises(PermisoDenegado):
+        RedService(fabrica, login("recepcion1")).mi_grafo()
+
+
 # ---------------------------------------------------------- reportes/respaldo
 def test_reportes_y_respaldo(fabrica, login):
     admin = login("admin")

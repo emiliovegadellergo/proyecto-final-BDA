@@ -245,6 +245,41 @@ class RedRepoMongo(_RepoMongo):
         ]
         return list(self.col.aggregate(pipeline, session=self.s))
 
+    def grafo(self, medico_id: int, niveles: int = 2) -> Doc | None:
+        """El médico y su red hasta N niveles, con las conexiones de cada uno.
+
+        Mismo $graphLookup que red(), pero conserva el arreglo conexiones de
+        cada nodo para poder dibujar las aristas entre ellos.
+        """
+        campos = {"nombre": 1, "especialidades": 1, "ubicaciones.hospital": 1, "ubicaciones.hospital_id": 1,
+                  "conexiones.medico_id": 1, "conexiones.tipo": 1}
+        pipeline: list[Doc] = [
+            {"$match": {"_id": medico_id}},
+            {"$graphLookup": {
+                "from": "medicos_red",
+                "startWith": "$conexiones.medico_id",
+                "connectFromField": "conexiones.medico_id",
+                "connectToField": "_id",
+                "maxDepth": max(0, niveles - 1),
+                "depthField": "nivel",
+                "as": "red",
+            }},
+            {"$project": {**campos,
+                          "red": {"$map": {"input": "$red", "as": "m", "in": {
+                              "_id": "$$m._id", "nombre": "$$m.nombre",
+                              "especialidades": "$$m.especialidades",
+                              "ubicaciones": {"$map": {"input": {"$ifNull": ["$$m.ubicaciones", []]},
+                                                       "as": "u", "in": {"hospital": "$$u.hospital",
+                                                                         "hospital_id": "$$u.hospital_id"}}},
+                              "conexiones": {"$map": {"input": {"$ifNull": ["$$m.conexiones", []]},
+                                                      "as": "c", "in": {"medico_id": "$$c.medico_id",
+                                                                        "tipo": "$$c.tipo"}}},
+                              "nivel": {"$add": ["$$m.nivel", 1]},
+                          }}}}},
+        ]
+        docs = list(self.col.aggregate(pipeline, session=self.s))
+        return docs[0] if docs else None
+
     def especialistas(self, especialidad: str, hospital_id: int | None = None) -> list[Doc]:
         """Usa el índice {especialidades: 1, ubicaciones.hospital_id: 1}."""
         filtro: Doc = {"especialidades": especialidad}
