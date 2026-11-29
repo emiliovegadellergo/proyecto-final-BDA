@@ -10,6 +10,8 @@ from ...errores import MediRedError
 from ...modelos import SIGNOS_VITALES, TIPOS_ESTUDIO, URGENCIAS, Diagnostico, NotaConsulta
 from ...servicios import (AgendaService, CatalogoService, ConsultaService, PacienteService, RedService,
                           ReferenciaService)
+from .. import tema
+from ..calendario import calendario, controles, ficha
 from ..comun import encabezado, hora_local, intentar, modo_demo, mostrar_error, servicio, tabla
 from .recepcion import COLS_AGENDA, _tabla_seleccionable
 
@@ -28,31 +30,52 @@ def _banner_pendientes(svc: ConsultaService) -> None:
             st.rerun()
 
 
+def _acciones_mi_cita(agenda: AgendaService, sel: dict, pagina_atender) -> None:
+    ficha(sel, [sel.get("especialidad", ""), f"{sel.get('hospital', '')}, consultorio {sel.get('consultorio', '')}"])
+    if sel["estado"] in ("agendada", "confirmada"):
+        if st.button("Atender consulta", icon=":material/stethoscope:", type="primary",
+                     use_container_width=True, key="mi_atender"):
+            st.session_state["cita_atender"] = sel["id_cita"]
+            st.session_state.pop("ctx_consulta", None)
+            st.switch_page(pagina_atender)
+        if st.button("No asistió", icon=":material/person_off:", use_container_width=True, key="mi_noasistio"):
+            cita = agenda.obtener(sel["id_cita"])
+            if intentar(agenda.cambiar_estado, cita["id_cita"], cita["version"], "no_asistio"):
+                st.rerun()
+    elif sel["estado"] == "atendida":
+        if st.button("Ver nota", icon=":material/description:", use_container_width=True, key="mi_vernota"):
+            st.session_state["cita_atender"] = sel["id_cita"]
+            st.session_state.pop("ctx_consulta", None)
+            st.switch_page(pagina_atender)
+
+
 def pagina_mi_agenda(pagina_atender) -> None:
-    encabezado("🗓️ Mi agenda", "La seguridad por fila de PostgreSQL solo te deja ver tus citas.")
+    encabezado("Mi agenda", "La seguridad por fila (RLS) de PostgreSQL solo te deja ver tus propias citas, "
+                            "aunque la consulta no filtre por médico.", "pg")
     consulta = servicio(ConsultaService)
     agenda = servicio(AgendaService)
     intentar(_banner_pendientes, consulta)
-    dia = st.date_input("Día", date.today(), format="DD/MM/YYYY")
-    filas = intentar(agenda.agenda, dia) or []
-    sel = _tabla_seleccionable(filas, {k: v for k, v in COLS_AGENDA.items() if k != "medico"},
-                               "mi_agenda")
-    if sel:
-        c1, c2 = st.columns(2)
-        if sel["estado"] in ("agendada", "confirmada"):
-            if c1.button("🩺 Atender", type="primary", use_container_width=True):
-                st.session_state["cita_atender"] = sel["id_cita"]
-                st.session_state.pop("ctx_consulta", None)
-                st.switch_page(pagina_atender)
-            if c2.button("🚫 No asistió", use_container_width=True):
-                cita = agenda.obtener(sel["id_cita"])
-                if intentar(agenda.cambiar_estado, cita["id_cita"], cita["version"], "no_asistio"):
-                    st.rerun()
-        elif sel["estado"] == "atendida":
-            if c1.button("Ver nota", use_container_width=True):
-                st.session_state["cita_atender"] = sel["id_cita"]
-                st.session_state.pop("ctx_consulta", None)
-                st.switch_page(pagina_atender)
+    clave = "cal_medico"
+    r = controles(clave, "Semana")
+    filas = intentar(agenda.agenda, r.desde, dias=r.dias) or []
+    if r.vista == "Lista":
+        calendario(filas, r, clave, lambda f: f["paciente"])
+        sel = _tabla_seleccionable(filas, {k: v for k, v in COLS_AGENDA.items() if k != "medico"},
+                                   "mi_agenda")
+        if sel:
+            st.divider()
+            _acciones_mi_cita(agenda, sel, pagina_atender)
+        return
+    cal, panel = st.columns([3, 1.15], gap="medium")
+    with cal:
+        sel = calendario(filas, r, clave, lambda f: f["paciente"])
+    with panel:
+        if sel:
+            _acciones_mi_cita(agenda, sel, pagina_atender)
+        elif filas:
+            st.markdown("Elige una cita en el calendario para atenderla o ver su nota.")
+        else:
+            st.markdown("No tienes citas en este periodo.")
 
 
 def _form_nota(clave: str, previa: dict | None = None) -> tuple[NotaConsulta | None, dict]:
@@ -99,8 +122,8 @@ def _form_nota(clave: str, previa: dict | None = None) -> tuple[NotaConsulta | N
         demo = {"mongo": False, "pg": False}
         if modo_demo() and not previa:
             d1, d2 = st.columns(2)
-            demo["mongo"] = d1.checkbox("🧪 Simular falla en MongoDB (rollback total)", key=f"{clave}_fm")
-            demo["pg"] = d2.checkbox("🧪 Simular falla en PostgreSQL (queda pendiente)", key=f"{clave}_fp")
+            demo["mongo"] = d1.checkbox("Demo: simular falla en MongoDB (rollback total)", key=f"{clave}_fm")
+            demo["pg"] = d2.checkbox("Demo: simular falla en PostgreSQL (queda pendiente)", key=f"{clave}_fp")
         enviado = st.form_submit_button("Guardar nota", type="primary")
     if not enviado:
         return None, demo
@@ -219,9 +242,9 @@ def _antecedentes(svc: ConsultaService, exp: dict, clave_version: tuple[str, str
 
 
 def pagina_atender() -> None:
-    encabezado("🩺 Atender consulta",
+    encabezado("Atender consulta",
                "La nota y la bitácora se guardan en una transacción de MongoDB; luego la cita pasa a "
-               "'atendida' en PostgreSQL.")
+               "'atendida' en PostgreSQL.", "ambas")
     svc = servicio(ConsultaService)
     agenda = servicio(AgendaService)
     id_cita = st.session_state.get("cita_atender")
@@ -245,17 +268,21 @@ def pagina_atender() -> None:
         st.session_state["ctx_consulta"] = ctx
     cita, pac, exp = ctx["cita"], ctx["paciente"], ctx["expediente"]
 
-    st.subheader(f"{pac['nombre']} {pac['apellidos']}")
     edad = (date.today() - pac["fecha_nacimiento"]).days // 365
-    st.caption(f"{edad} años · {pac['sexo']} · CURP {pac['curp']} · cita {cita['id_cita']} "
-               f"{hora_local(cita['inicio'])} · {cita['especialidad']} · {cita['hospital']}")
     dg = exp.get("datos_generales", {})
     ant = exp.get("antecedentes", {})
-    if ant.get("alergias"):
-        st.error("Alergias: " + ", ".join(a.get("sustancia", "") + (f" ({a['severidad']})" if a.get("severidad") else "")
-                                          for a in ant["alergias"]), icon="⚠️")
+    datos = [f"{edad} años", "Mujer" if pac["sexo"] == "F" else "Hombre", f"CURP {pac['curp']}"]
     if dg.get("tipo_sangre"):
-        st.caption(f"Tipo de sangre: {dg['tipo_sangre']}")
+        datos.append(f"Sangre {dg['tipo_sangre']}")
+    st.markdown(
+        f'<div class="mr-paciente"><div class="nombre">{tema.e(pac["nombre"])} {tema.e(pac["apellidos"])}</div>'
+        f'<div class="datos">{"".join(f"<span>{tema.e(d)}</span>" for d in datos)}</div>'
+        f'<div class="cita">Cita {cita["id_cita"]}, {tema.e(hora_local(cita["inicio"]))}, '
+        f'{tema.e(cita["especialidad"])}, {tema.e(cita["hospital"])}</div></div>',
+        unsafe_allow_html=True)
+    if ant.get("alergias"):
+        st.error("**Alergias:** " + ", ".join(a.get("sustancia", "") + (f" ({a['severidad']})" if a.get("severidad") else "")
+                                              for a in ant["alergias"]), icon=":material/warning:")
     _antecedentes(svc, exp, ("ctx_consulta", "version_exp"))
 
     if st.toggle(f"Ver historial ({len(ctx['historial'])} consultas)"):
@@ -292,9 +319,9 @@ def pagina_atender() -> None:
 
 
 def pagina_expedientes() -> None:
-    encabezado("📁 Expedientes",
+    encabezado("Expedientes",
                "Solo puedes abrir expedientes de pacientes que atendiste o que te refirieron (RN-07). "
-               "Cada apertura queda en la bitácora.")
+               "Cada apertura queda en la bitácora.", "mongo")
     svc = servicio(ConsultaService)
     pacientes = servicio(PacienteService)
     tab_mios, tab_buscar = st.tabs(["Mis pacientes", "Buscar otro paciente"])
@@ -302,7 +329,7 @@ def pagina_expedientes() -> None:
     with tab_mios:
         mios = intentar(svc.mis_pacientes) or []
         if mios:
-            elegido = st.selectbox("Paciente", mios, index=None, key="exp_mios",
+            elegido = st.selectbox("Paciente", mios, index=None, key="exp_mios", placeholder="Elige un paciente",
                                    format_func=lambda d: f"{d['nombre_paciente']} (ID {d['paciente_id']})")
             elegido = elegido["paciente_id"] if elegido else None
         else:
@@ -311,7 +338,7 @@ def pagina_expedientes() -> None:
         texto = st.text_input("CURP o apellidos", key="exp_buscar")
         if texto:
             ops = intentar(pacientes.buscar, texto) or []
-            p = st.selectbox("Resultado", ops, index=None, key="exp_res",
+            p = st.selectbox("Resultado", ops, index=None, key="exp_res", placeholder="Elige un paciente",
                              format_func=lambda p: f"{p['apellidos']}, {p['nombre']} · {p['curp']}")
             if p and st.button("Abrir expediente"):
                 elegido = p["id_paciente"]
@@ -332,7 +359,8 @@ def pagina_expedientes() -> None:
 
 
 def pagina_red() -> None:
-    encabezado("🕸️ Mi red de médicos", "Consulta con $graphLookup sobre la colección medicos_red.")
+    encabezado("Mi red de médicos", "Tus contactos y los contactos de tus contactos, con $graphLookup sobre la "
+                                    "colección medicos_red.", "mongo")
     red = servicio(RedService)
     catalogo = servicio(CatalogoService)
     especialidades = intentar(red.especialidades) or []
@@ -348,8 +376,9 @@ def pagina_red() -> None:
         tabla([{"nivel": f["nivel"], "nombre": f["nombre"], "especialidades": ", ".join(f["especialidades"]),
                 "ubicaciones": "; ".join(f"{u['hospital']} {u.get('consultorio', '')} "
                                          f"({', '.join(u.get('dias', []))})" for u in f.get("ubicaciones", []))}
-               for f in filas])
-        st.caption("Nivel 1 = contacto directo; nivel 2 = contacto de un contacto.")
+               for f in filas], {"nivel": "Nivel", "nombre": "Médico", "especialidades": "Especialidades",
+                                 "ubicaciones": "Dónde atiende"})
+        st.caption("Nivel 1 es un contacto directo; nivel 2, el contacto de un contacto.")
     with tab_buscar:
         c1, c2 = st.columns(2)
         esp2 = c1.selectbox("Especialidad ", especialidades, key="esp_buscar")
@@ -358,7 +387,8 @@ def pagina_red() -> None:
         if esp2:
             filas = intentar(red.especialistas, esp2, hosp2["id_hospital"] if hosp2 else None) or []
             tabla([{"id": f["_id"], "nombre": f["nombre"], "especialidades": ", ".join(f["especialidades"]),
-                    "hospitales": ", ".join(u["hospital"] for u in f.get("ubicaciones", []))} for f in filas])
+                    "hospitales": ", ".join(u["hospital"] for u in f.get("ubicaciones", []))} for f in filas],
+                  {"nombre": "Médico", "especialidades": "Especialidades", "hospitales": "Hospitales"})
     with tab_conectar:
         yo = red.sesion.id_medico
         directorio = [d for d in (intentar(red.directorio) or []) if d["_id"] != yo]
@@ -375,7 +405,8 @@ def pagina_red() -> None:
 
 
 def pagina_referencias() -> None:
-    encabezado("📨 Referencias", "Al aceptar, obtienes acceso al expediente en la misma transacción (RN-08).")
+    encabezado("Referencias", "Al aceptar una referencia obtienes acceso al expediente del paciente en la "
+                              "misma transacción de MongoDB (RN-08).", "mongo")
     svc = servicio(ReferenciaService)
     consulta = servicio(ConsultaService)
     red = servicio(RedService)

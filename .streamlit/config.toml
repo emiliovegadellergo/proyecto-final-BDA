@@ -12,4 +12,9 @@ showErrorDetails = false
 toolbarMode = "minimal"
 
 [theme]
-primaryColor = "#0f766e"
+# Paleta «tinta sobre expediente» (ver app/medired/ui/tema.py)
+primaryColor = "#2440B3"
+backgroundColor = "#F4F7F6"
+secondaryBackgroundColor = "#E9EEEC"
+textColor = "#16212E"
+font = "sans serif"
