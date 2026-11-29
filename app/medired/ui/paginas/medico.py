@@ -283,7 +283,7 @@ def pagina_atender() -> None:
         unsafe_allow_html=True)
     if ant.get("alergias"):
         st.error("**Alergias:** " + ", ".join(a.get("sustancia", "") + (f" ({a['severidad']})" if a.get("severidad") else "")
-                                              for a in ant["alergias"]), icon=":material/warning:")
+                                              for a in ant["alergias"]), icon="⚠️")
     _antecedentes(svc, exp, ("ctx_consulta", "version_exp"))
 
     if st.toggle(f"Ver historial ({len(ctx['historial'])} consultas)"):

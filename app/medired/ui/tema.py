@@ -48,6 +48,11 @@ _CSS = f"""
   :not([data-testid="stIconMaterial"]):not(code *):not(pre *) {{
   font-family: {FUENTE};
 }}
+/* Los íconos de Streamlit (alertas, botones, toasts) deben conservar su fuente de símbolos;
+   si heredan la fuente del tema se ve el nombre del ícono ("warning") encimado sobre el texto. */
+.stApp [data-testid*="Icon"], .stApp [data-testid*="Icon"] * {{
+  font-family: "Material Symbols Rounded" !important;
+}}
 .stApp h1 {{ font-weight: 800; letter-spacing: -0.02em; font-size: 2.1rem; line-height: 1.15; }}
 .stApp h2, .stApp h3 {{ font-weight: 700; letter-spacing: -0.01em; }}
 .block-container {{ padding-top: 2.2rem; max-width: 1240px; }}
