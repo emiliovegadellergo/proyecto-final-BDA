@@ -12,6 +12,7 @@ from ...servicios import (AgendaService, CatalogoService, ConsultaService, Pacie
                           ReferenciaService)
 from .. import tema
 from ..calendario import calendario, controles, ficha
+from .. import grafo as grafo_ui
 from ..comun import encabezado, hora_local, intentar, modo_demo, mostrar_error, servicio, tabla
 from .recepcion import COLS_AGENDA, _tabla_seleccionable
 
@@ -358,6 +359,49 @@ def pagina_expedientes() -> None:
     _corrector(svc)
 
 
+def _red_grafo(red: RedService, niveles: int, esp: str | None, hospital_id: int | None) -> None:
+    g = intentar(red.mi_grafo, niveles)
+    if not g or len(g["nodos"]) <= 1:
+        st.info("Aún no tienes contactos en tu red. Agrega uno en la pestaña Conectar.")
+        return
+
+    def coincide(m: dict) -> bool:
+        return ((not esp or esp in (m.get("especialidades") or []))
+                and (hospital_id is None
+                     or any(u.get("hospital_id") == hospital_id for u in m.get("ubicaciones") or [])))
+
+    filtrando = bool(esp or hospital_id is not None)
+    por_nivel: dict[int, int] = {}
+    for m in g["nodos"]:
+        if m["nivel"] > 0 and (not filtrando or coincide(m)):
+            por_nivel[m["nivel"]] = por_nivel.get(m["nivel"], 0) + 1
+    cols = st.columns(niveles + 1)
+    cols[0].metric("Coinciden" if filtrando else "Médicos en tu red", sum(por_nivel.values()))
+    for n in range(1, niveles + 1):
+        cols[n].metric(grafo_ui.NOMBRE_NIVEL[n], por_nivel.get(n, 0))
+    c1, c2 = st.columns([3, 1])
+    with c1:
+        grafo_ui.leyenda(niveles)
+    anillos = c2.toggle("Anillos por grado", value=True,
+                        help="Apagado, los nodos se acomodan solos con simulación de fuerzas.")
+    elegido = grafo_ui.dibujar(g, coincide if filtrando else None, anillos)
+    st.caption("Arrastra para mover, usa la rueda para acercar y haz clic en un médico para ver su ficha "
+               "y cómo llegas a él.")
+    nodos = {m["_id"]: m for m in g["nodos"]}
+    if elegido in nodos and nodos[elegido]["nivel"] > 0:
+        m = nodos[elegido]
+        camino = grafo_ui.ruta(g, red.sesion.id_medico, elegido)
+        with st.container(border=True):
+            st.markdown(f"**{m['nombre']}** · {grafo_ui.NOMBRE_NIVEL[min(m['nivel'], 4)]}")
+            st.write(", ".join(m.get("especialidades") or []) or "Sin especialidad registrada")
+            hosp = grafo_ui.hospitales(m)
+            if hosp:
+                st.write("Atiende en: " + ", ".join(hosp))
+            if len(camino) > 1:
+                st.caption("Ruta: " + " → ".join("Tú" if i == 0 else nodos[x]["nombre"]
+                                                  for i, x in enumerate(camino)))
+
+
 def pagina_red() -> None:
     encabezado("Mi red de médicos", "Tus contactos y los contactos de tus contactos, con $graphLookup sobre la "
                                     "colección medicos_red.", "mongo")
@@ -372,13 +416,17 @@ def pagina_red() -> None:
         esp = c2.selectbox("Especialidad", especialidades, index=None, placeholder="Todas")
         hosp = c3.selectbox("Hospital", hospitales, index=None, placeholder="Todos",
                             format_func=lambda h: h["nombre"])
-        filas = intentar(red.mi_red, niveles, esp, hosp["id_hospital"] if hosp else None) or []
-        tabla([{"nivel": f["nivel"], "nombre": f["nombre"], "especialidades": ", ".join(f["especialidades"]),
-                "ubicaciones": "; ".join(f"{u['hospital']} {u.get('consultorio', '')} "
-                                         f"({', '.join(u.get('dias', []))})" for u in f.get("ubicaciones", []))}
-               for f in filas], {"nivel": "Nivel", "nombre": "Médico", "especialidades": "Especialidades",
-                                 "ubicaciones": "Dónde atiende"})
-        st.caption("Nivel 1 es un contacto directo; nivel 2, el contacto de un contacto.")
+        vista = st.radio("Vista", ["Grafo", "Tabla"], horizontal=True, label_visibility="collapsed")
+        if vista == "Grafo":
+            _red_grafo(red, niveles, esp, hosp["id_hospital"] if hosp else None)
+        else:
+            filas = intentar(red.mi_red, niveles, esp, hosp["id_hospital"] if hosp else None) or []
+            tabla([{"nivel": f["nivel"], "nombre": f["nombre"], "especialidades": ", ".join(f["especialidades"]),
+                    "ubicaciones": "; ".join(f"{u['hospital']} {u.get('consultorio', '')} "
+                                             f"({', '.join(u.get('dias', []))})" for u in f.get("ubicaciones", []))}
+                   for f in filas], {"nivel": "Nivel", "nombre": "Médico", "especialidades": "Especialidades",
+                                     "ubicaciones": "Dónde atiende"})
+            st.caption("Nivel 1 es un contacto directo; nivel 2, el contacto de un contacto.")
     with tab_buscar:
         c1, c2 = st.columns(2)
         esp2 = c1.selectbox("Especialidad ", especialidades, key="esp_buscar")
