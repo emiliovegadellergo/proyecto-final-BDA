@@ -70,7 +70,7 @@ class SeguridadService(Servicio):
                 mensaje = self._mongo(prueba)
             return ResultadoPrueba(prueba, True, mensaje)
         except PermisoDenegado as e:
-            return ResultadoPrueba(prueba, False, str(e.detalle or e.mensaje).splitlines()[0])
+            return ResultadoPrueba(prueba, False, str(e.detalle or e.mensaje).splitlines()[0].split(", full error:")[0])
         except MediRedError as e:
             return ResultadoPrueba(prueba, False, f"{e.titulo}: {e.mensaje}")
 
