@@ -7,6 +7,11 @@
 set -uo pipefail
 HORA="${BACKUP_HORA:-03:00}"
 ULTIMO=""
+# rclone necesita poder reescribir su config al renovar el token de Drive;
+# el montaje es de solo lectura, así que trabajamos sobre una copia en /tmp.
+if [[ -f /config-ro/rclone.conf ]]; then
+  cp /config-ro/rclone.conf /tmp/rclone.conf && chmod 600 /tmp/rclone.conf
+fi
 echo "Servicio de respaldo iniciado. Respaldo diario a las $HORA ($TZ)."
 
 while true; do
