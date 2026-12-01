@@ -13,6 +13,8 @@ if [ ! -f docker-compose.yml ] || [ ! -f .env ]; then
   return 1 2>/dev/null || exit 1
 fi
 set -a; . ./.env; set +a
+# Quita alias viejos con el mismo nombre (si no, bash rompe la definición).
+unalias pgsu mgsu 2>/dev/null
 
 pgsu() { docker compose exec -u postgres postgres psql -X -d medired "$@"; }
 mgsu() {
