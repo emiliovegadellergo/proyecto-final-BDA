@@ -27,7 +27,15 @@ remoto_sin_ssl() {
 remoto_superusuario() {
   psql "host=$H dbname=medired user=postgres sslmode=require" -c "select 1;"
 }
+ensayo_mac() {
+  echo "== Debe conectar (te pide la contraseña de app_admin) =="
+  remoto_pg    && echo "OK remoto_pg"    || echo "FALLA remoto_pg"
+  remoto_mongo && echo "OK remoto_mongo" || echo "FALLA remoto_mongo"
+  echo "== Debe ser RECHAZADO =="
+  remoto_sin_ssl      >/dev/null 2>&1 && echo "FALLA: aceptó sin SSL"       || echo "OK remoto_sin_ssl rechazado"
+  remoto_superusuario >/dev/null 2>&1 && echo "FALLA: aceptó a postgres" || echo "OK remoto_superusuario rechazado"
+}
 ayuda_mac() {
-  echo "remoto_pg · remoto_mongo · remoto_sin_ssl · remoto_superusuario   (servidor: $H)"
+  echo "remoto_pg · remoto_mongo · remoto_sin_ssl · remoto_superusuario · ensayo_mac   (servidor: $H)"
 }
 echo "Atajos remotos listos contra $H. Escribe: ayuda_mac"
