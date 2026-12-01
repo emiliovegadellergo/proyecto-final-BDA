@@ -92,9 +92,124 @@ restaurar_mongo() {
   echo "Restaurando $f"; ./restaurar.sh mongo "$f" --si
 }
 
+# ---------- Estado, ensayo y reinicio ------------------------------------
+_pgval() { docker compose exec -T -u postgres postgres psql -X -At -d medired -c "$1" 2>/dev/null; }
+_mgval() {
+  docker compose exec -T mongo mongosh --quiet --tls --tlsCAFile /etc/mongo/secrets/ca.pem \
+    -u "${MONGO_ROOT_USER:-root}" -p "$MONGO_ROOT_PASSWORD" --authenticationDatabase admin \
+    medired --eval "$1" 2>/dev/null | tail -1
+}
+_ok()    { printf '  \033[32mOK\033[0m     %s\n' "$*"; }
+_falla() { printf '  \033[31mFALLA\033[0m  %s\n' "$*"; _FALLAS=$((_FALLAS + 1)); }
+_aviso() { printf '  \033[33mAVISO\033[0m  %s\n' "$*"; }
+
+# Solo lee: no cambia nada.
+estado_demo() {
+  _titulo "Repositorio"
+  git -C .. fetch -q origin main 2>/dev/null
+  local rama; rama=$(git -C .. rev-parse --abbrev-ref HEAD 2>/dev/null)
+  [ "$rama" = main ] && _ok "rama main" || _aviso "rama $rama (debería ser main: git checkout main && git pull)"
+  [ -n "$rama" ] && [ "$(git -C .. rev-parse HEAD)" = "$(git -C .. rev-parse origin/main)" ] \
+    && _ok "al día con origin/main" || _aviso "no está al día con origin/main (git pull)"
+
+  _titulo "Contenedores"
+  docker compose ps --format 'table {{.Service}}\t{{.Status}}'
+
+  _titulo "PostgreSQL"
+  local sembrado; sembrado=$(_pgval "select min(creado_en) from paciente")
+  echo "  Bases creadas (seed):  $sembrado"
+  _pgval "select 'médicos: '||(select count(*) from medico)||'  pacientes: '||(select count(*) from paciente)||
+                 '  citas: '||(select count(*) from cita)||'  cobros: '||(select count(*) from cobro)||
+                 '  usuarios: '||(select count(*) from usuario)" | sed 's/^/  /'
+  [ "$(_pgval "select count(*) from medico")" = 25 ] && _ok "seed grande (25 médicos)" \
+    || _aviso "no es el seed grande: usa reiniciar_bases"
+  echo "  Cambios hechos DESPUÉS del seed (ensayos o pruebas anteriores):"
+  _pgval "select '    pacientes nuevos: '||count(*) from paciente where creado_en > timestamptz '$sembrado' + interval '10 min'"
+  _pgval "select '    citas nuevas o modificadas: '||count(*) from cita where actualizada_en > timestamptz '$sembrado' + interval '10 min'"
+  _pgval "select '    cobros nuevos: '||count(*) from cobro where fecha > timestamptz '$sembrado' + interval '10 min'"
+  _pgval "select '    respaldos/restauraciones en bitácora: '||count(*) from respaldo_log"
+
+  _titulo "MongoDB"
+  _mgval 'const d = db; print("  expedientes: " + d.expedientes.countDocuments() + "  consultas: " + d.consultas.countDocuments() +
+          "  red: " + d.medicos_red.countDocuments() + "  referencias: " + d.referencias.countDocuments() +
+          "  bitácora: " + d.auditoria.countDocuments())'
+  local corte; corte=$(_pgval "select to_char((min(creado_en) + interval '10 min') at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') from paciente")
+  _mgval "const t = new Date('$corte');
+          print('  Después del seed -> consultas: ' + db.consultas.countDocuments({creada_en: {\$gt: t}}) +
+                '  referencias: ' + db.referencias.countDocuments({creada_en: {\$gt: t}}) +
+                '  bitácora: ' + db.auditoria.countDocuments({ts: {\$gt: t}}))"
+
+  _titulo "Respaldo remoto"
+  if [ -z "${RCLONE_REMOTE:-}" ]; then _aviso "RCLONE_REMOTE vacío en .env: no habrá copia en Drive"
+  elif docker compose exec -T backup rclone lsd "$RCLONE_REMOTE" >/dev/null 2>&1; then _ok "rclone llega a $RCLONE_REMOTE"
+  else _falla "rclone no llega a $RCLONE_REMOTE"; fi
+
+  _titulo "Huecos libres hoy de dr.lopez"
+  local h; h=$(_pgval "select count(*) from fn_huecos_libres(12, current_date)")
+  [ "${h:-0}" -gt 0 ] && _ok "$h huecos hoy" || _aviso "sin huecos hoy (de noche es normal; usa otro médico o graba de día)"
+}
+
+# Corre todos los comandos de terminal del video y dice cuáles fallan.
+# Cambia datos (cobros, respaldos): al terminar usa reiniciar_bases.
+ensayo_terminal() {
+  _FALLAS=0
+  _titulo "1. Consultas de la Parte 1 y 2"
+  local f
+  for f in datos_demo ver_paciente ver_consulta ver_cobro ver_denegado "ver_acceso 1" "ver_rollback 1"; do
+    if $f >/dev/null 2>&1; then _ok "$f"; else _falla "$f"; fi
+  done
+  _titulo "2. Concurrencia en MongoDB"
+  local salida; salida=$(concurrencia_mongo 2>&1)
+  if echo "$salida" | grep -q "cambió desde que lo abriste"; then _ok "concurrencia_mongo (el segundo médico choca)"
+  else _falla "concurrencia_mongo"; echo "$salida" | tail -5; fi
+
+  _titulo "3. Respaldo de ambas bases (como el botón Respaldar ahora)"
+  docker compose exec -T backup backup.sh postgres manual >/dev/null 2>&1 && _ok "respaldo PostgreSQL" || _falla "respaldo PostgreSQL"
+  docker compose exec -T backup backup.sh mongo manual    >/dev/null 2>&1 && _ok "respaldo MongoDB"    || _falla "respaldo MongoDB"
+  _pgval "select motor||' '||estado||' '||coalesce(detalle,'') from respaldo_log order by id_respaldo desc limit 2" | sed 's/^/         /'
+
+  _titulo "4. Borrar y restaurar PostgreSQL"
+  local antes despues
+  antes=$(_pgval "select count(*) from cobro")
+  borrar_cobros >/dev/null 2>&1
+  [ "$(_pgval "select count(*) from cobro")" = 0 ] && _ok "borrar_cobros ($antes -> 0)" || _falla "borrar_cobros"
+  restaurar_pg >/dev/null 2>&1
+  despues=$(_pgval "select count(*) from cobro")
+  [ "$despues" = "$antes" ] && _ok "restaurar_pg (cobros de vuelta: $despues)" || _falla "restaurar_pg (antes $antes, después $despues)"
+
+  _titulo "5. Restaurar MongoDB"
+  antes=$(_mgval 'db.consultas.countDocuments()')
+  restaurar_mongo >/dev/null 2>&1
+  despues=$(_mgval 'db.consultas.countDocuments()')
+  [ "$despues" = "$antes" ] && _ok "restaurar_mongo (consultas: $despues)" || _falla "restaurar_mongo (antes $antes, después $despues)"
+
+  _titulo "Resultado"
+  [ "$_FALLAS" -eq 0 ] && _ok "todos los comandos de la VM funcionan" || _falla "$_FALLAS pasos fallaron (arriba)"
+  echo "  Cuando termines de ensayar, deja todo limpio con: reiniciar_bases"
+}
+
+# Borra las bases y las vuelve a crear con el seed (como recién instaladas).
+reiniciar_bases() {
+  echo "Esto BORRA todos los datos (y los respaldos locales; los de Drive se quedan)"
+  printf "y vuelve a cargar el seed. Escribe si para continuar: "; read -r ok
+  [ "$ok" = si ] || { echo "Cancelado."; return 1; }
+  docker compose down -v && docker compose up -d --build || return 1
+  printf "Esperando a que las bases estén listas"
+  local i
+  for i in $(seq 1 60); do
+    if docker compose ps postgres | grep -q healthy && docker compose ps mongo | grep -q healthy; then
+      echo " listo."; estado_demo
+      echo; echo "Ahora en Streamlit Cloud: Manage app -> Reboot app (para soltar conexiones viejas)."
+      return 0
+    fi
+    printf "."; sleep 5
+  done
+  echo; echo "Las bases tardan más de 5 min. Revisa: docker compose ps y docker compose logs mongo"
+}
+
 ayuda() {
   cat <<'TXT'
-Preparación:  datos_demo
+Preparación:  estado_demo · datos_demo · ensayo_terminal · reiniciar_bases
 Parte 1:      ver_paciente · ver_consulta · ver_cobro · ver_acceso <id_paciente>
 Parte 2:      ver_denegado · concurrencia_mongo · ver_rollback <id_cita>
 Respaldo:     contar_cobros · borrar_cobros · ./restaurar.sh listar · restaurar_pg · restaurar_mongo
