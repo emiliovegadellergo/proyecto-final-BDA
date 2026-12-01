@@ -135,12 +135,12 @@ services:
       RETENCION_DIARIOS: ${RETENCION_DIARIOS:-7}
       RETENCION_SEMANALES: ${RETENCION_SEMANALES:-4}
       RCLONE_REMOTE: ${RCLONE_REMOTE:-}
-      RCLONE_CONFIG: /config/rclone.conf
+      RCLONE_CONFIG: /tmp/rclone.conf   # copia escribible: rclone guarda ahí el token renovado
       TZ: America/Mexico_City
     volumes:
       - backups:/backups
       - ./certs/ca.crt:/certs/ca.crt:ro
-      - ./backup/rclone:/config:ro
+      - ./backup/rclone:/config-ro:ro
     deploy:
       resources:
         limits: { memory: 512m }
