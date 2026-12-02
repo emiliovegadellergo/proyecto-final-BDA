@@ -36,3 +36,6 @@ backups/
 
 # Datos del seed de MongoDB (generados, sí se versionan)
 !db/mongo/init/03_seed.json.gz
+
+# Contraseñas locales para grabar el video (demo_mac.sh)
+claves_demo.sh
