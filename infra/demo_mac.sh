@@ -13,13 +13,24 @@ H="${H:-34-55-170-26.sslip.io}"
 CA="${CA:-$PWD/ca.crt}"
 [ -f "$CA" ] || echo "Aviso: no encuentro $CA. Copia ca.crt de la VM a esta carpeta o exporta CA=<ruta>."
 
+# Opcional: claves_demo.sh junto a ca.crt (fuera del repo) con
+#   export PGPASSWORD='...'        # PG_APP_ADMIN_PASSWORD del .env de la VM
+#   export MONGO_ADMIN_PW='...'    # MONGO_APP_ADMIN_PASSWORD del .env de la VM
+# Si existe, los atajos ya no piden contraseña (útil para grabar sin teclearlas).
+[ -f "$(dirname "$CA")/claves_demo.sh" ] && . "$(dirname "$CA")/claves_demo.sh"
+
 remoto_pg() {
   psql "host=$H dbname=medired user=app_admin sslmode=verify-full sslrootcert=$CA" \
     -c "select current_user, inet_server_addr() as servidor, ssl, version from pg_stat_ssl where pid = pg_backend_pid();"
 }
 remoto_mongo() {
-  mongosh "mongodb://$H:27017/medired?authSource=medired&tls=true&tlsCAFile=$CA&directConnection=true" \
-    -u app_admin --quiet --eval 'db.runCommand({connectionStatus: 1}).authInfo.authenticatedUsers'
+  local uri="mongodb://$H:27017/medired?authSource=medired&tls=true&tlsCAFile=$CA&directConnection=true"
+  local js='db.runCommand({connectionStatus: 1}).authInfo.authenticatedUsers'
+  if [ -n "${MONGO_ADMIN_PW:-}" ]; then
+    mongosh "$uri" -u app_admin -p "$MONGO_ADMIN_PW" --quiet --eval "$js"
+  else
+    mongosh "$uri" -u app_admin --quiet --eval "$js"
+  fi
 }
 remoto_sin_ssl() {
   psql "host=$H dbname=medired user=app_admin sslmode=disable" -c "select 1;"
